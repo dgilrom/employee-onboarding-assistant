@@ -46,6 +46,16 @@ SINONIMOS = {
     "mentor": "buddy",
 }
 
+# Si la pregunta usa alguna de estas palabras, se añaden los temas de su día
+PALABRAS_DE_HOY = {"hoy", "dia", "toca", "tareas", "primera", "empiezo", "empezar"}
+TEMAS_POR_DIA = {
+    1: "onboarding bienvenida portatil",
+    2: "onboarding accesos",
+    3: "onboarding buddy",
+    4: "onboarding",
+    5: "onboarding",
+}
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 OUTPUT_DIR = BASE_DIR / "output"

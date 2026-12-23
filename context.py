@@ -1,8 +1,4 @@
-"""Carga y selección de contexto (dueño: A).
-
-STUB del día 1: la carga de datos ya funciona; la selección devuelve los primeros
-documentos sin filtrar. Mantened la firma de seleccionar_contexto.
-"""
+"""Carga los datos y elige qué documentos y FAQ entran en cada pregunta."""
 
 import json
 import re
@@ -13,11 +9,13 @@ from config import (
     DEPARTAMENTOS_COMUNES,
     MAX_DOCS,
     MAX_FAQ,
+    PALABRAS_DE_HOY,
     PALABRAS_VACIAS,
     PUNTOS_CUERPO,
     PUNTOS_ETIQUETA,
     PUNTOS_TITULO,
     SINONIMOS,
+    TEMAS_POR_DIA,
 )
 
 
@@ -82,12 +80,10 @@ def _mejores(claves: set[str], fichas: list[dict], maximo: int) -> list[dict]:
 
 
 def seleccionar_contexto(consulta: str, empleado: dict, dia: int) -> tuple[list[dict], list[dict]]:
-    """Devuelve (docs, faq) relevantes para la consulta, el empleado y el día.
-
-    TODO (A, D2): filtrar por departamento del empleado, keywords de la consulta
-    y día de onboarding; máximo MAX_DOCS docs y MAX_FAQ FAQ.
-    """
+    """Devuelve (docs, faq) relevantes para la consulta, el empleado y el día."""
     claves = _palabras_clave(consulta)
+    if claves & PALABRAS_DE_HOY:
+        claves |= _palabras(TEMAS_POR_DIA.get(dia, ""))
     docs = _docs_visibles(empleado)
     ids = {doc["id"] for doc in docs}
     faq = [f for f in cargar_faq() if f["doc_id"] in ids]
