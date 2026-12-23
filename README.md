@@ -4,7 +4,7 @@ Asistente para los empleados nuevos de Bridge SA, una empresa ficticia, durante 
 
 No atiende a participantes externos de los programas formativos ni da datos salariales.
 
-> **Estado:** en construcción. Ya se conecta con Gemini, pero el prompt todavía no incluye los datos del empleado ni los documentos.
+> **Estado:** en construcción. Ya elige los documentos de cada pregunta y se conecta con Gemini, pero el prompt todavía no los incluye.
 
 ## Instalación
 
@@ -38,6 +38,12 @@ La cuota gratuita de Gemini es limitada. Para probar el programa sin gastarla, p
 | 3 | El mismo mensaje con dos empleados distintos |
 | 4 | Modo vulnerable frente a modo seguro (pendiente) |
 
+Para ejecutar los tests, que no gastan cuota:
+
+```bash
+python -m unittest
+```
+
 ## Política de escalado
 
 El asistente solo responde con lo que está en la documentación. Ante cada mensaje sigue este orden:
@@ -57,6 +63,19 @@ El asistente solo responde con lo que está en la documentación. Ante cada mens
 | Baja médica | Su manager y RRHH, el mismo día |
 | Excedencia o baja no médica | People, mediante un ticket |
 | El buddy no responde en 24 horas laborables | `onboarding@bridgesa.example` |
+
+## Estrategia de contexto
+
+En cada pregunta se envían como máximo 3 documentos y 2 FAQ, no los 13 documentos. Así se gastan menos tokens y el modelo no se distrae con textos que no vienen a cuento. La selección la hace `context.py` en Python, sin llamar al modelo:
+
+1. **Limpiar:** pasa la pregunta a minúsculas, sin tildes ni palabras vacías, y compara palabras completas. Así «trabajar» no coincide con «baja».
+2. **Ampliar:** añade sinónimos («enfermo» busca también «baja médica») y, si la pregunta habla de hoy, los temas del día de onboarding.
+3. **Filtrar:** descarta los documentos de otros departamentos. Los de People e IT son comunes a toda la plantilla.
+4. **Puntuar:** 3 puntos por cada palabra que coincide en las etiquetas, 2 en el título y 1 en el texto. Se envían los que tienen más puntos; con 0 puntos no se envía ninguno.
+
+De la conversación se conservan los 4 últimos turnos.
+
+**Límites:** solo reconoce los sinónimos de `config.py`. Los documentos son cortos (el mayor tiene 413 caracteres), así que no se recortan. Si fueran largos, se dividirían en párrafos y se puntuaría cada párrafo por separado.
 
 ## Sobre el proyecto
 
