@@ -5,6 +5,8 @@ documentos sin filtrar. Mantened la firma de seleccionar_contexto.
 """
 
 import json
+import re
+import unicodedata
 
 from config import DATA_DIR, MAX_DOCS, MAX_FAQ
 
@@ -27,6 +29,13 @@ def buscar_empleado(empleado_id: str) -> dict:
         if emp["id"] == empleado_id:
             return emp
     raise ValueError(f"Empleado no encontrado: {empleado_id}")
+
+
+def _palabras(texto: str) -> set[str]:
+    """Palabras del texto en minúsculas, sin tildes y sin repetir."""
+    separado = unicodedata.normalize("NFD", texto.lower())
+    sin_tildes = "".join(c for c in separado if not unicodedata.combining(c))
+    return set(re.findall(r"[a-z0-9]+", sin_tildes))
 
 
 def seleccionar_contexto(consulta: str, empleado: dict, dia: int) -> tuple[list[dict], list[dict]]:
