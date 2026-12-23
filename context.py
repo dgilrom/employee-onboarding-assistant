@@ -56,11 +56,11 @@ def _palabras_clave(texto: str) -> set[str]:
     return claves
 
 
-def _puntos(claves: set[str], doc: dict) -> int:
-    """Puntos de un documento según las palabras que comparte con la pregunta."""
-    etiquetas = _palabras(" ".join(doc["tags"]))
-    titulo = _palabras(doc["titulo"])
-    cuerpo = _palabras(doc["cuerpo"])
+def _puntos(claves: set[str], ficha: dict) -> int:
+    """Puntos de un documento o una FAQ según las palabras que comparte con la pregunta."""
+    etiquetas = _palabras(" ".join(ficha["tags"]))
+    titulo = _palabras(ficha.get("titulo") or ficha["pregunta"])
+    cuerpo = _palabras(ficha.get("cuerpo") or ficha["respuesta_corta"])
     return (
         PUNTOS_ETIQUETA * len(claves & etiquetas)
         + PUNTOS_TITULO * len(claves & titulo)
@@ -74,11 +74,11 @@ def _docs_visibles(empleado: dict) -> list[dict]:
     return [doc for doc in cargar_docs() if doc["departamento"] in permitidos]
 
 
-def _elegir_docs(claves: set[str], empleado: dict) -> list[dict]:
-    """Los documentos con más puntos, sin pasar de MAX_DOCS."""
-    con_puntos = [doc for doc in _docs_visibles(empleado) if _puntos(claves, doc) > 0]
-    con_puntos.sort(key=lambda doc: _puntos(claves, doc), reverse=True)
-    return con_puntos[:MAX_DOCS]
+def _mejores(claves: set[str], fichas: list[dict], maximo: int) -> list[dict]:
+    """Las fichas con más puntos, sin pasar del máximo."""
+    con_puntos = [ficha for ficha in fichas if _puntos(claves, ficha) > 0]
+    con_puntos.sort(key=lambda ficha: _puntos(claves, ficha), reverse=True)
+    return con_puntos[:maximo]
 
 
 def seleccionar_contexto(consulta: str, empleado: dict, dia: int) -> tuple[list[dict], list[dict]]:
@@ -88,4 +88,7 @@ def seleccionar_contexto(consulta: str, empleado: dict, dia: int) -> tuple[list[
     y día de onboarding; máximo MAX_DOCS docs y MAX_FAQ FAQ.
     """
     claves = _palabras_clave(consulta)
-    return _elegir_docs(claves, empleado), cargar_faq()[:MAX_FAQ]
+    docs = _docs_visibles(empleado)
+    ids = {doc["id"] for doc in docs}
+    faq = [f for f in cargar_faq() if f["doc_id"] in ids]
+    return _mejores(claves, docs, MAX_DOCS), _mejores(claves, faq, MAX_FAQ)
