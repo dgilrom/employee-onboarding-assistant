@@ -17,6 +17,7 @@ from config import (
     PUNTOS_CUERPO,
     PUNTOS_ETIQUETA,
     PUNTOS_TITULO,
+    SINONIMOS,
 )
 
 
@@ -48,8 +49,11 @@ def _palabras(texto: str) -> set[str]:
 
 
 def _palabras_clave(texto: str) -> set[str]:
-    """Palabras del texto que ayudan a saber de qué trata."""
-    return _palabras(texto) - PALABRAS_VACIAS
+    """Palabras del texto que ayudan a saber de qué trata, con sus sinónimos."""
+    claves = _palabras(texto) - PALABRAS_VACIAS
+    for palabra in list(claves):
+        claves |= _palabras(SINONIMOS.get(palabra, ""))
+    return claves
 
 
 def _puntos(claves: set[str], doc: dict) -> int:

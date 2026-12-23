@@ -30,6 +30,21 @@ PALABRAS_VACIAS = set(
     "si sin sobre son soy su sus tengo tiene tu tus un una uno unos y ya".split()
 )
 
+# Palabras que usa la gente -> palabras que usan los documentos
+SINONIMOS = {
+    "enfermo": "baja medica",
+    "enferma": "baja medica",
+    "pais": "remoto internacional",
+    "extranjero": "remoto internacional",
+    "ordenador": "portatil",
+    "acceso": "accesos",
+    "seguro": "salud beneficios",
+    "insulto": "conducta acoso",
+    "ofensivo": "conducta acoso",
+    "participantes": "cohortes",
+    "mentor": "buddy",
+}
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 OUTPUT_DIR = BASE_DIR / "output"
