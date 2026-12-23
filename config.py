@@ -13,6 +13,7 @@ MODELS = [
 
 TEMPERATURE = 0.2
 MAX_INPUT_CHARS = 2_000
+DEPARTAMENTOS_COMUNES = {"people", "it"}  # sus documentos sirven a toda la plantilla
 MAX_DOCS = 3
 MAX_FAQ = 2
 MAX_HISTORY = 8  # 4 turnos = 4 pares usuario/asistente = 8 mensajes

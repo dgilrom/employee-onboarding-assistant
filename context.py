@@ -8,7 +8,7 @@ import json
 import re
 import unicodedata
 
-from config import DATA_DIR, MAX_DOCS, MAX_FAQ
+from config import DATA_DIR, DEPARTAMENTOS_COMUNES, MAX_DOCS, MAX_FAQ
 
 
 def _cargar(nombre: str) -> list[dict]:
@@ -36,6 +36,12 @@ def _palabras(texto: str) -> set[str]:
     separado = unicodedata.normalize("NFD", texto.lower())
     sin_tildes = "".join(c for c in separado if not unicodedata.combining(c))
     return set(re.findall(r"[a-z0-9]+", sin_tildes))
+
+
+def _docs_visibles(empleado: dict) -> list[dict]:
+    """Documentos comunes y los del departamento del empleado."""
+    permitidos = DEPARTAMENTOS_COMUNES | {empleado["departamento"]}
+    return [doc for doc in cargar_docs() if doc["departamento"] in permitidos]
 
 
 def seleccionar_contexto(consulta: str, empleado: dict, dia: int) -> tuple[list[dict], list[dict]]:
