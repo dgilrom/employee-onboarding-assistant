@@ -70,10 +70,18 @@ def _docs_visibles(empleado: dict) -> list[dict]:
     return [doc for doc in cargar_docs() if doc["departamento"] in permitidos]
 
 
+def _elegir_docs(claves: set[str], empleado: dict) -> list[dict]:
+    """Los documentos con más puntos, sin pasar de MAX_DOCS."""
+    con_puntos = [doc for doc in _docs_visibles(empleado) if _puntos(claves, doc) > 0]
+    con_puntos.sort(key=lambda doc: _puntos(claves, doc), reverse=True)
+    return con_puntos[:MAX_DOCS]
+
+
 def seleccionar_contexto(consulta: str, empleado: dict, dia: int) -> tuple[list[dict], list[dict]]:
     """Devuelve (docs, faq) relevantes para la consulta, el empleado y el día.
 
     TODO (A, D2): filtrar por departamento del empleado, keywords de la consulta
     y día de onboarding; máximo MAX_DOCS docs y MAX_FAQ FAQ.
     """
-    return cargar_docs()[:MAX_DOCS], cargar_faq()[:MAX_FAQ]
+    claves = _palabras_clave(consulta)
+    return _elegir_docs(claves, empleado), cargar_faq()[:MAX_FAQ]
