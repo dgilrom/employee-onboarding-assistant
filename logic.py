@@ -6,6 +6,7 @@ módulos. Mantened las firmas de procesar_turno y generar_checklist.
 
 from context import seleccionar_contexto
 from gemini_client import llamar_llm
+from state import guardar_turno
 from validators import clasificar, validar
 
 
@@ -45,8 +46,7 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
     prompt = f"TODO: prompt real con {len(docs)} docs y {len(faq)} FAQ\n\n{mensaje}"
     texto, metricas = llamar_llm(prompt)
 
-    state["messages"].append({"role": "user", "text": mensaje})
-    state["messages"].append({"role": "assistant", "text": texto})
+    guardar_turno(state, mensaje, texto)
     return respuesta_ok(
         "Turno completado",
         {"respuesta": texto, "docs_usados": [d["id"] for d in docs], "metricas": metricas},
