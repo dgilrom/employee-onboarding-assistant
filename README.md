@@ -4,17 +4,31 @@ Asistente para los empleados nuevos de Bridge SA, una empresa ficticia, durante 
 
 No atiende a participantes externos de los programas formativos ni da datos salariales.
 
-> **Estado:** en construcción. Las respuestas son de prueba y todavía no se llama a ningún modelo.
+> **Estado:** en construcción. Ya se conecta con Gemini, pero el prompt todavía no incluye los datos del empleado ni los documentos.
 
-## Cómo ejecutarlo
+## Instalación
 
-Requisito: Python 3.10 o superior.
+Requisitos: Python 3.10 o superior y una clave gratuita de Gemini, que se crea en [Google AI Studio](https://aistudio.google.com/).
 
 ```bash
 git clone https://github.com/dgilrom/employee-onboarding-assistant.git
 cd employee-onboarding-assistant
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+source .venv/bin/activate       # Mac y Linux
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+De las dos líneas de `activate`, usa solo la de tu sistema. Después abre `.env` y escribe tu clave en `GEMINI_API_KEY`.
+
+## Cómo ejecutarlo
+
+```bash
 python main.py
 ```
+
+La cuota gratuita de Gemini es limitada. Para probar el programa sin gastarla, pon `MODO_SIMULADO=1` en `.env`: las respuestas serán de prueba. Con `MODO_SIMULADO=0` contesta Gemini.
 
 | Demo | Qué muestra |
 |---|---|

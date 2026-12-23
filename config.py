@@ -1,6 +1,9 @@
 """Constantes del asistente (dueño: B). Los cambios se piden por PR a B."""
 
+import os
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 MODEL = "gemini-3.6-flash"
 MODELS = [
@@ -17,3 +20,7 @@ MAX_HISTORY = 8  # 4 turnos = 4 pares usuario/asistente = 8 mensajes
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 OUTPUT_DIR = BASE_DIR / "output"
+
+# Con MODO_SIMULADO=1 en .env no se llama a Gemini ni se gasta cuota
+load_dotenv(BASE_DIR / ".env")
+MODO_SIMULADO = os.getenv("MODO_SIMULADO", "0") == "1"

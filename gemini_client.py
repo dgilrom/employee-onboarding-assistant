@@ -1,10 +1,25 @@
-"""Cliente del LLM (dueño: B).
+"""Cliente de Gemini: el único archivo que habla con el proveedor."""
 
-STUB del día 1: devuelve datos de prueba sin llamar a la API, para que el resto
-del equipo pueda trabajar desde el primer día. Mantened la firma.
-"""
+import time
 
-from config import MODEL, TEMPERATURE
+from google import genai
+from google.genai import types
+
+from config import MODEL, MODO_SIMULADO, TEMPERATURE
+from gemini_auth import cargar_api_key
+
+
+def _respuesta_simulada(prompt: str, model: str, json_mode: bool) -> tuple[str, dict]:
+    """Respuesta fija, sin usar la red ni gastar cuota."""
+    metricas = {
+        "elapsed_ms": 0,
+        "prompt_tokens": None,
+        "output_tokens": None,
+        "total_tokens": None,
+    }
+    if json_mode:
+        return "{}", metricas
+    return f"[simulado {model}] Prompt de {len(prompt)} caracteres.", metricas
 
 
 def llamar_llm(
@@ -14,20 +29,27 @@ def llamar_llm(
     temperature: float = TEMPERATURE,
     json_mode: bool = False,
 ) -> tuple[str, dict]:
-    """Llama al modelo y devuelve (texto, metricas).
+    """Llama al modelo y devuelve (texto, metricas)."""
+    if MODO_SIMULADO:
+        return _respuesta_simulada(prompt, model, json_mode)
 
-    metricas: {"elapsed_ms", "prompt_tokens", "output_tokens", "total_tokens"}.
-    Con json_mode=True el texto debe ser un JSON válido.
+    cliente = genai.Client(api_key=cargar_api_key())
+    ajustes = types.GenerateContentConfig(
+        temperature=temperature,
+        response_mime_type="application/json" if json_mode else "text/plain",
+    )
 
-    TODO (B, D2): sustituir el stub por la llamada real a Gemini (google-genai),
-    con la clave cargada desde .env y midiendo latencia y tokens.
-    """
+    inicio = time.perf_counter()
+    respuesta = cliente.models.generate_content(
+        model=model, contents=prompt, config=ajustes
+    )
+    elapsed_ms = round((time.perf_counter() - inicio) * 1000)
+
+    uso = respuesta.usage_metadata
     metricas = {
-        "elapsed_ms": 0,
-        "prompt_tokens": None,
-        "output_tokens": None,
-        "total_tokens": None,
+        "elapsed_ms": elapsed_ms,
+        "prompt_tokens": uso.prompt_token_count,
+        "output_tokens": uso.candidates_token_count,
+        "total_tokens": uso.total_token_count,
     }
-    if json_mode:
-        return "{}", metricas
-    return f"[stub {model}] Respuesta de prueba a un prompt de {len(prompt)} caracteres.", metricas
+    return respuesta.text or "", metricas
