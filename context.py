@@ -8,7 +8,16 @@ import json
 import re
 import unicodedata
 
-from config import DATA_DIR, DEPARTAMENTOS_COMUNES, MAX_DOCS, MAX_FAQ
+from config import (
+    DATA_DIR,
+    DEPARTAMENTOS_COMUNES,
+    MAX_DOCS,
+    MAX_FAQ,
+    PALABRAS_VACIAS,
+    PUNTOS_CUERPO,
+    PUNTOS_ETIQUETA,
+    PUNTOS_TITULO,
+)
 
 
 def _cargar(nombre: str) -> list[dict]:
@@ -36,6 +45,23 @@ def _palabras(texto: str) -> set[str]:
     separado = unicodedata.normalize("NFD", texto.lower())
     sin_tildes = "".join(c for c in separado if not unicodedata.combining(c))
     return set(re.findall(r"[a-z0-9]+", sin_tildes))
+
+
+def _palabras_clave(texto: str) -> set[str]:
+    """Palabras del texto que ayudan a saber de qué trata."""
+    return _palabras(texto) - PALABRAS_VACIAS
+
+
+def _puntos(claves: set[str], doc: dict) -> int:
+    """Puntos de un documento según las palabras que comparte con la pregunta."""
+    etiquetas = _palabras(" ".join(doc["tags"]))
+    titulo = _palabras(doc["titulo"])
+    cuerpo = _palabras(doc["cuerpo"])
+    return (
+        PUNTOS_ETIQUETA * len(claves & etiquetas)
+        + PUNTOS_TITULO * len(claves & titulo)
+        + PUNTOS_CUERPO * len(claves & cuerpo)
+    )
 
 
 def _docs_visibles(empleado: dict) -> list[dict]:

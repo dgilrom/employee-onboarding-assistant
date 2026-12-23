@@ -18,6 +18,18 @@ MAX_DOCS = 3
 MAX_FAQ = 2
 MAX_HISTORY = 8  # 4 turnos = 4 pares usuario/asistente = 8 mensajes
 
+PUNTOS_ETIQUETA = 3
+PUNTOS_TITULO = 2
+PUNTOS_CUERPO = 1
+
+# Palabras tan comunes que no ayudan a saber de qué trata una pregunta
+PALABRAS_VACIAS = set(
+    "a al algo ante como con cual cuales cuando cuanto cuantos cuantas de del desde donde "
+    "el ella en entre es esta este esto estoy ha hacer hago hasta hay he la las le lo los "
+    "me mi mis mucho muy no nos o otro otra para pero por porque puede puedo que quien se "
+    "si sin sobre son soy su sus tengo tiene tu tus un una uno unos y ya".split()
+)
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 OUTPUT_DIR = BASE_DIR / "output"
