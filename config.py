@@ -37,6 +37,7 @@ SINONIMOS = {
     "pais": "remoto internacional",
     "extranjero": "remoto internacional",
     "ordenador": "portatil",
+    "laptop": "portatil",
     "acceso": "accesos",
     "seguro": "salud beneficios",
     "insulto": "conducta acoso",
