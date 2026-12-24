@@ -65,3 +65,17 @@ def _bloque_historial(messages: list[dict]) -> str:
 
 def _bloque_pregunta(mensaje: str) -> str:
     return f"<pregunta>\n{_sin_etiquetas(mensaje)}\n</pregunta>"
+
+
+def construir_prompt(
+    empleado: dict, dia: int, docs: list[dict], faq: list[dict], messages: list[dict], mensaje: str
+) -> str:
+    """Junta las instrucciones y los datos en el texto que recibe el modelo."""
+    partes = [
+        INSTRUCCIONES,
+        _bloque_empleado(empleado, dia),
+        _bloque_docs(docs, faq),
+        _bloque_historial(messages),
+        _bloque_pregunta(mensaje),
+    ]
+    return "\n\n".join(partes)
