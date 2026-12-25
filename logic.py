@@ -6,6 +6,7 @@ módulos. Mantened las firmas de procesar_turno y generar_checklist.
 
 from context import seleccionar_contexto
 from gemini_client import llamar_llm
+from prompts import construir_prompt
 from state import guardar_turno
 from validators import clasificar, validar
 
@@ -19,11 +20,7 @@ def respuesta_error(mensaje: str, errores: list[str]) -> dict:
 
 
 def procesar_turno(state: dict, mensaje: str) -> dict:
-    """Procesa un turno de chat. Fail-closed: valida y clasifica antes de llamar al modelo.
-
-    TODO (B, D3): prompt con <empleado>, <docs>, <historial> y <pregunta>,
-    tono según el perfil y día de onboarding; historial acotado a 4 turnos.
-    """
+    """Procesa un turno de chat. Fail-closed: valida y clasifica antes de llamar al modelo."""
     errores = validar(mensaje)
     if errores:
         return respuesta_error("Input rechazado", errores)
@@ -43,7 +40,7 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
     dia = state.get("dia_onboarding", 1)
     docs, faq = seleccionar_contexto(mensaje, empleado, dia)
 
-    prompt = f"TODO: prompt real con {len(docs)} docs y {len(faq)} FAQ\n\n{mensaje}"
+    prompt = construir_prompt(empleado, dia, docs, faq, state["messages"], mensaje)
     texto, metricas = llamar_llm(prompt)
 
     guardar_turno(state, mensaje, texto)
