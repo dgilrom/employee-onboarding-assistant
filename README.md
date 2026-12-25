@@ -4,7 +4,7 @@ Asistente para los empleados nuevos de Bridge SA, una empresa ficticia, durante 
 
 No atiende a participantes externos de los programas formativos ni da datos salariales.
 
-> **Estado:** en construcción. Ya elige los documentos de cada pregunta y se conecta con Gemini, pero el prompt todavía no los incluye.
+> **Estado:** en construcción. El chat ya responde con la documentación, según la persona y su día. Faltan la lista de tareas, las pruebas de robustez y la comparación de modelos.
 
 ## Instalación
 
@@ -34,7 +34,7 @@ La cuota gratuita de Gemini es limitada. Para probar el programa sin gastarla, p
 |---|---|
 | 0 | Carga de datos |
 | 1 | Conversación de un turno con una desarrolladora junior |
-| 2 | Lista de tareas del día 1 en JSON |
+| 2 | Lista de tareas del día 1 en JSON (por ahora, con datos de prueba) |
 | 3 | El mismo mensaje con dos empleados distintos |
 | 4 | Modo vulnerable frente a modo seguro (pendiente) |
 
@@ -77,8 +77,41 @@ De la conversación se conservan los 4 últimos turnos.
 
 **Límites:** solo reconoce los sinónimos de `config.py`. Los documentos son cortos (el mayor tiene 413 caracteres), así que no se recortan. Si fueran largos, se dividirían en párrafos y se puntuaría cada párrafo por separado.
 
+## Cómo se personaliza la respuesta
+
+`prompts.py` escribe el texto que recibe Gemini: las reglas y la política de escalado, la ficha de la persona, los documentos elegidos, los últimos turnos y la pregunta.
+
+- **Perfil:** decide el tono, con los textos de `PERFILES` en `config.py`. El departamento decide los documentos.
+- **Día:** a «¿Qué me toca hacer hoy?», Laura recibe el día 1 la bienvenida, Slack y GitHub; el día 3, programar en pareja con su buddy.
+- **Sin documentos:** se avisa al modelo de que nada trata el tema, y debe decir que no consta y derivar. Se le llama igualmente porque el programa no distingue un «Hola» de una pregunta sin respuesta.
+- **Mensajes con trampa:** los símbolos `<` y `>` se cambian por paréntesis, para que nadie cuele un documento falso.
+- **Si Gemini falla:** el turno devuelve un aviso claro y no se guarda en el historial.
+
+### La misma pregunta, dos personas (demo 3)
+
+«¿Puedo trabajar un mes desde otro país?», en el día 2. Son respuestas de `gemini-3.6-flash` , copiadas tal cual; en otra ejecución pueden variar.
+
+**Pablo, comercial en Madrid:**
+
+> Lo primero que tienes que hacer es solicitar la aprobación previa a RRHH escribiendo a rrhh@bridgesa.example.
+>
+> Como vas a trabajar más de 14 días consecutivos desde otro país fuera de tu país de contratación, necesitas esa aprobación previa obligatoria por implicaciones fiscales [doc_rrhh_02].
+
+**Sofia, en remoto desde Lisboa:**
+
+> ¡Hola, Sofía! Bienvenida en tu segundo día.
+>
+> Sobre trabajar desde otro país:
+>
+> * **Sin avisar:** Puedes trabajar desde tu país de contratación sin avisar diariamente [doc_rrhh_02].
+> * **Requiere aprobación:** Para trabajar un mes (ya que supera los 14 días consecutivos), necesitas aprobación previa de RRHH debido a implicaciones fiscales [doc_rrhh_02].
+>
+> Puedes solicitar la aprobación escribiendo a RRHH a rrhh@bridgesa.example.
+
+La norma es la misma para los dos. A Pablo le da primero el paso que tiene que dar; a Sofia le separa lo que puede hacer sin avisar de lo que necesita permiso.
+
 ## Sobre el proyecto
 
-Proyecto individual del bootcamp de AI Engineering de The Bridge. El reto está pensado para equipos de 3 o 4 personas; aquí, una sola persona se encarga de todas las partes.
+Proyecto individual del bootcamp de AI Engineering de The Bridge. El reto está pensado para equipos de 3 o 4 personas, pero lo he hecho individualmente por mi limitada disponibilidad, así no condiciono a otras personas.
 
 Cada bloque de trabajo entra en `develop` mediante una pull request con autorrevisión escrita.
