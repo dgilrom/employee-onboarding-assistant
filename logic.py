@@ -41,7 +41,10 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
     docs, faq = seleccionar_contexto(mensaje, empleado, dia)
 
     prompt = construir_prompt(empleado, dia, docs, faq, state["messages"], mensaje)
-    texto, metricas = llamar_llm(prompt)
+    try:
+        texto, metricas = llamar_llm(prompt)
+    except RuntimeError as error:
+        return respuesta_error("No he podido responder", [str(error)])
 
     guardar_turno(state, mensaje, texto)
     return respuesta_ok(
