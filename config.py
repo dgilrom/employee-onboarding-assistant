@@ -69,7 +69,9 @@ PERFILES = {
     "remoto_eu": (
         "Trabaja en remoto desde un país de la UE que no es España. "
         "No le apliques lo que un documento limite a España, "
-        "y avisa de lo que dependa de su país solo si el documento lo dice."
+        "y avisa de lo que dependa de su país solo si el documento lo dice. "
+        "Si pregunta por trabajar desde otro país, separa lo que puede hacer "
+        "sin avisar de lo que necesita aprobación."
     ),
 }
 
