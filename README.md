@@ -4,7 +4,7 @@ Asistente para los empleados nuevos de Bridge SA, una empresa ficticia, durante 
 
 No atiende a participantes externos de los programas formativos ni da datos salariales.
 
-> **Estado:** en construcción. El chat ya responde con la documentación, según la persona y su día. Faltan la lista de tareas, las pruebas de robustez y la comparación de modelos.
+> **Estado:** en construcción. El chat y la lista de tareas ya responden con la documentación, según la persona y su día. Faltan las pruebas de robustez y la comparación de modelos.
 
 ## Instalación
 
@@ -30,11 +30,13 @@ python main.py
 
 La cuota gratuita de Gemini es limitada. Para probar el programa sin gastarla, pon `MODO_SIMULADO=1` en `.env`: las respuestas serán de prueba. Con `MODO_SIMULADO=0` contesta Gemini.
 
+En modo simulado, la demo 2 muestra «Lista rechazada»: la respuesta de prueba está vacía y el validador no la acepta.
+
 | Demo | Qué muestra |
 |---|---|
 | 0 | Carga de datos |
 | 1 | Conversación de un turno con una desarrolladora junior |
-| 2 | Lista de tareas del día 1 en JSON (por ahora, con datos de prueba) |
+| 2 | Lista de tareas del día 1 en JSON |
 | 3 | El mismo mensaje con dos empleados distintos |
 | 4 | Modo vulnerable frente a modo seguro (pendiente) |
 
@@ -109,6 +111,22 @@ De la conversación se conservan los 4 últimos turnos.
 > Puedes solicitar la aprobación escribiendo a RRHH a rrhh@bridgesa.example.
 
 La norma es la misma para los dos. A Pablo le da primero el paso que tiene que dar; a Sofia le separa lo que puede hacer sin avisar de lo que necesita permiso.
+
+## Lista de tareas del día
+
+`generar_checklist` pide a Gemini las tareas del día en JSON y las revisa antes de devolverlas. Si algo falla, devuelve un error con los motivos y ninguna lista, para no mostrar nunca una a medias.
+
+| Se comprueba que… | Cuándo |
+|---|---|
+| El día va de 1 a 5 | Antes de llamar a Gemini, sin gastar cuota |
+| El JSON se puede leer | Después |
+| El empleado y el día son los pedidos | Después |
+| Cada tarea tiene id y título, y está pendiente | Después |
+| Cada tarea cita un documento que se envió al modelo | Después |
+
+Si no hay plan para un día, la lista es corta. Miguel Ángel, de `operations`, recibe una sola tarea el día 4 y un resumen que lo avisa.
+
+**Límite:** el validador comprueba que el documento citado se envió, no que diga exactamente lo que pone la tarea.
 
 ## Sobre el proyecto
 

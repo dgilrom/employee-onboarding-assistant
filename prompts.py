@@ -1,5 +1,7 @@
 """Construye el texto que se envía al modelo."""
 
+import json
+
 from config import PERFILES
 
 QUIEN = {"user": "Empleado", "assistant": "Asistente"}
@@ -27,6 +29,17 @@ A quién derivar:
 - Excedencia o baja no médica: People, mediante un ticket.
 - El buddy no responde en 24 horas laborables: onboarding@bridgesa.example.
 - Cualquier otro tema de personal que no conste: People, people@bridgesa.example."""
+
+INSTRUCCIONES_CHECKLIST = """Prepara la lista de tareas de hoy para un empleado nuevo de Bridge SA.
+
+Reglas:
+1. Incluye solo tareas que aparezcan en <docs>. No inventes ninguna.
+2. Elige las que corresponden a su día de onboarding, su departamento y su rol. Deja fuera las de otros días.
+3. En "fuente_doc" escribe el código del documento de donde sale la tarea, sin corchetes.
+4. Si hay pocas tareas para ese día, devuelve pocas y dilo en "mensaje_resumen".
+5. Sigue la línea «Cómo hablarle» de <empleado> en los títulos y en el resumen.
+
+Responde solo con un JSON que tenga este formato:"""
 
 
 def _sin_etiquetas(texto: str) -> str:
@@ -77,5 +90,22 @@ def construir_prompt(
         _bloque_docs(docs, faq),
         _bloque_historial(messages),
         _bloque_pregunta(mensaje),
+    ]
+    return "\n\n".join(partes)
+
+
+def construir_prompt_checklist(empleado: dict, dia: int, docs: list[dict], faq: list[dict]) -> str:
+    """Texto que pide al modelo la lista de tareas del día en JSON."""
+    formato = {
+        "empleado_id": empleado["id"],
+        "dia": dia,
+        "tareas": [{"id": "t01", "titulo": "...", "completada": False, "fuente_doc": "doc_..."}],
+        "mensaje_resumen": "...",
+    }
+    partes = [
+        INSTRUCCIONES_CHECKLIST,
+        json.dumps(formato, indent=2),
+        _bloque_empleado(empleado, dia),
+        _bloque_docs(docs, faq),
     ]
     return "\n\n".join(partes)

@@ -4,11 +4,12 @@ STUB del día 1: el flujo completo ya funciona con los stubs de los demás
 módulos. Mantened las firmas de procesar_turno y generar_checklist.
 """
 
+from config import TEMAS_POR_DIA
 from context import seleccionar_contexto
 from gemini_client import llamar_llm
-from prompts import construir_prompt
+from prompts import construir_prompt, construir_prompt_checklist
 from state import guardar_turno
-from validators import clasificar, validar
+from validators import clasificar, leer_json, validar, validar_checklist
 
 
 def respuesta_ok(mensaje: str, data: dict | None = None) -> dict:
@@ -54,25 +55,25 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
 
 
 def generar_checklist(empleado: dict, dia: int) -> dict:
-    """Genera el checklist JSON del día de onboarding (1–5).
+    """Genera la lista de tareas del día (1 a 5). Si algo no cuadra, devuelve un error y ninguna lista."""
+    if dia not in TEMAS_POR_DIA:
+        return respuesta_error("Día no válido", ["El día de onboarding va de 1 a 5."])
 
-    TODO (B, D4): pedir el JSON al modelo (json_mode=True), parsearlo y validarlo.
-    STUB: checklist fijo con el formato del enunciado.
-    """
-    checklist = {
-        "empleado_id": empleado.get("id"),
-        "dia": dia,
-        "tareas": [
-            {
-                "id": "t01",
-                "titulo": "[stub] Unirse a los canales obligatorios de Slack",
-                "completada": False,
-                "fuente_doc": "doc_it_02",
-            }
-        ],
-        "mensaje_resumen": "[stub] Checklist de prueba",
-    }
+    docs, faq = seleccionar_contexto("tareas de hoy", empleado, dia)
+    prompt = construir_prompt_checklist(empleado, dia, docs, faq)
+    try:
+        texto, metricas = llamar_llm(prompt, json_mode=True)
+    except RuntimeError as error:
+        return respuesta_error("No he podido preparar la lista", [str(error)])
+
+    checklist = leer_json(texto)
+    if checklist is None:
+        return respuesta_error("Lista rechazada", ["El modelo no ha devuelto un JSON válido."])
+    ids_enviados = [d["id"] for d in docs] + [f["doc_id"] for f in faq]
+    errores = validar_checklist(checklist, empleado["id"], dia, ids_enviados)
+    if errores:
+        return respuesta_error("Lista rechazada", errores)
     return respuesta_ok(
-        "Checklist generado (stub)",
-        {"checklist": checklist, "docs_usados": ["doc_it_02"], "metricas": None},
+        "Lista de tareas generada",
+        {"checklist": checklist, "docs_usados": [d["id"] for d in docs], "metricas": metricas},
     )
