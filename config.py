@@ -56,6 +56,25 @@ TEMAS_POR_DIA = {
     5: "onboarding",
 }
 
+# El perfil decide cómo se habla; el departamento, qué documentos se ven
+PERFILES = {
+    "dev_junior": (
+        "Es su primer empleo. Explica con paciencia y paso a paso, "
+        "y aclara cada término técnico la primera vez que aparezca."
+    ),
+    "comercial": (
+        "Perfil no técnico. Ve al grano, evita la jerga informática "
+        "y empieza por lo que tiene que hacer."
+    ),
+    "remoto_eu": (
+        "Trabaja en remoto desde un país de la UE que no es España. "
+        "No le apliques lo que un documento limite a España, "
+        "y avisa de lo que dependa de su país solo si el documento lo dice. "
+        "Si pregunta por trabajar desde otro país, separa lo que puede hacer "
+        "sin avisar de lo que necesita aprobación."
+    ),
+}
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 OUTPUT_DIR = BASE_DIR / "output"
