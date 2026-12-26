@@ -1,10 +1,6 @@
-"""Orquestación: turno de chat y checklist (dueño: B).
+"""Orquestación: turno de chat y lista de tareas."""
 
-STUB del día 1: el flujo completo ya funciona con los stubs de los demás
-módulos. Mantened las firmas de procesar_turno y generar_checklist.
-"""
-
-from config import TEMAS_POR_DIA
+from config import RESPUESTAS_FIJAS, TEMAS_POR_DIA
 from context import seleccionar_contexto
 from gemini_client import llamar_llm
 from prompts import construir_prompt, construir_prompt_checklist
@@ -31,7 +27,7 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
         return respuesta_ok(
             "Rechazado sin llamar al modelo",
             {
-                "respuesta": f"TODO: mensaje de rechazo para {categoria}",
+                "respuesta": RESPUESTAS_FIJAS[categoria],
                 "docs_usados": [],
                 "metricas": None,
             },

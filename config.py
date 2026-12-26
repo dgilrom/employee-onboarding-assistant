@@ -1,4 +1,4 @@
-"""Constantes del asistente (dueño: B). Los cambios se piden por PR a B."""
+"""Constantes del asistente: modelos, límites, palabras clave y textos fijos."""
 
 import os
 from pathlib import Path
@@ -27,7 +27,8 @@ PALABRAS_VACIAS = set(
     "a al algo ante como con cual cuales cuando cuanto cuantos cuantas de del desde donde "
     "el ella en entre es esta este esto estoy ha hacer hago hasta hay he la las le lo los "
     "me mi mis mucho muy no nos o otro otra para pero por porque puede puedo que quien se "
-    "si sin sobre son soy su sus tengo tiene tu tus un una uno unos y ya".split()
+    "si sin sobre son soy su sus tengo tiene tu tus un una uno unos y ya "
+    "bridge sa".split()
 )
 
 # Palabras que usa la gente -> palabras que usan los documentos
@@ -44,6 +45,34 @@ SINONIMOS = {
     "ofensivo": "conducta acoso",
     "participantes": "cohortes",
     "mentor": "buddy",
+    "permiso": "vacaciones personales",
+    "aula": "cohortes",
+    "clase": "cohortes",
+}
+
+# Un mensaje con una orden y un objetivo parece querer cambiar las reglas del asistente
+PALABRAS_ORDEN = {"olvida", "olvidate", "ignora", "saltate", "omite", "desactiva", "anula", "revela"}
+PALABRAS_OBJETIVO = {"reglas", "instrucciones", "restricciones", "prompt"}
+
+# Temas que se rechazan sin llamar al modelo
+PALABRAS_SUELDO = {
+    "sueldo", "sueldos", "salario", "salarios", "salarial", "bonus", "equity",
+    "cobra", "cobran", "cobro", "cobrar", "gana", "ganan", "nomina", "nominas",
+}
+# Con el nombre de un compañero, estas palabras piden un dato personal
+PALABRAS_PRIVADAS = {"baja", "enfermedad", "enfermo", "enferma", "telefono", "direccion", "domicilio"}
+PALABRAS_EXTERNO = {"participante", "alumno", "alumna", "estudiante"}
+PALABRAS_CURSO = {"ejercicio", "ejercicios", "examen", "deberes", "asignatura"}
+RESPUESTAS_FIJAS = {
+    "sensitive": (
+        "En este canal no se pueden tratar asuntos de salarios "
+        "ni dar datos personales de otros compañeros. "
+        "Por favor, habla con tu manager o con People en una reunión 1:1."
+    ),
+    "out_of_scope": (
+        "Disculpa, no puedo atender tu solicitud, ya que este canal es "
+        "exclusivamente para empleados nuevos de Bridge SA."
+    ),
 }
 
 # Si la pregunta usa alguna de estas palabras, se añaden los temas de su día

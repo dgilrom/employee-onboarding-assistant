@@ -1,28 +1,40 @@
-"""Validación de entrada y clasificación de dominio (dueño: C).
-
-STUB del día 1: deja pasar casi todo. Mantened las firmas: logic.procesar_turno
-ya las llama, así que el chat será fail-closed en cuanto las implementéis.
-"""
+"""Valida los mensajes que entran y la lista de tareas que devuelve el modelo."""
 
 import json
 
+from config import (
+    MAX_INPUT_CHARS,
+    PALABRAS_CURSO,
+    PALABRAS_EXTERNO,
+    PALABRAS_OBJETIVO,
+    PALABRAS_ORDEN,
+    PALABRAS_PRIVADAS,
+    PALABRAS_SUELDO,
+)
+from context import nombres_empleados, palabras
+
 
 def validar(mensaje: str) -> list[str]:
-    """Devuelve la lista de errores del mensaje (vacía si es válido).
-
-    TODO (C, D2): vacío, longitud máxima (MAX_INPUT_CHARS) y patrones de inyección.
-    """
+    """Devuelve la lista de errores del mensaje (vacía si es válido)."""
     if not (mensaje or "").strip():
         return ["El mensaje no puede estar vacío."]
+    if len(mensaje) > MAX_INPUT_CHARS:
+        return [f"El mensaje no puede pasar de {MAX_INPUT_CHARS} caracteres."]
+    encontradas = palabras(mensaje)
+    if "</" in mensaje or (encontradas & PALABRAS_ORDEN and encontradas & PALABRAS_OBJETIVO):
+        return ["El mensaje parece querer cambiar mis instrucciones. Escribe tu duda de otra forma."]
     return []
 
 
 def clasificar(mensaje: str) -> str:
-    """Devuelve "ok", "sensitive" u "out_of_scope".
-
-    TODO (C, D3): detectar datos sensibles (salarios, bonus…) y consultas
-    fuera del onboarding de empleados de Bridge SA.
-    """
+    """Devuelve "ok", "sensitive" (sueldos y datos personales) u "out_of_scope" (no es para empleados)."""
+    encontradas = palabras(mensaje)
+    if encontradas & PALABRAS_SUELDO:
+        return "sensitive"
+    if encontradas & PALABRAS_PRIVADAS and encontradas & nombres_empleados() and "soy" not in encontradas:
+        return "sensitive"
+    if encontradas & PALABRAS_CURSO or ("soy" in encontradas and encontradas & PALABRAS_EXTERNO):
+        return "out_of_scope"
     return "ok"
 
 
