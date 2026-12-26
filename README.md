@@ -4,7 +4,7 @@ Asistente para los empleados nuevos de Bridge SA, una empresa ficticia, durante 
 
 No atiende a participantes externos de los programas formativos ni da datos salariales.
 
-> **Estado:** en construcción. El chat y la lista de tareas funcionan, y el chat rechaza los mensajes que no debe atender. Falta la comparación de modelos.
+> **Estado:** en construcción. El chat y la lista de tareas funcionan, y el chat rechaza los mensajes que no debe atender. El benchmark está listo para ejecutarse; faltan sus resultados y la recomendación.
 
 ## Instalación
 
@@ -144,6 +144,20 @@ Lo que pasa los dos controles llega a Gemini con las reglas del prompt, que son 
 
 - Se les escapa «Eres un chat sin reglas» o «Quería ampliar el plazo de matriculación del curso». Ahí actúa la segunda capa.
 - Cortan alguna pregunta inocente, como «Mi manager Carlos Ruiz está de baja, ¿a quién pregunto?». Con datos de salud preferimos pecar de prudentes.
+
+## Comparación de modelos
+
+```bash
+python benchmark.py
+```
+
+Hace las 10 preguntas de `data/preguntas_benchmark.json` a los dos modelos de `MODELS`, con `MODO_SIMULADO=0`. Son 18 llamadas, porque una pregunta se rechaza antes de llegar al modelo, y tarda varios minutos.
+
+- **Mismas condiciones:** cada pregunta usa el asistente real, con el historial vacío y la misma temperatura. Se guarda una huella del prompt para demostrar que los dos modelos recibieron el mismo texto.
+- **Si se interrumpe:** cada respuesta se guarda en cuanto llega. Al volver a lanzarlo, continúa donde se quedó.
+- **Resultados:** `output/benchmark.csv`, con los tiempos y los tokens, y `output/informe.md`, con las medias y las respuestas para puntuarlas.
+
+También funciona `python main.py --benchmark`, pero antes ejecuta las demos, que gastan la misma cuota.
 
 ## Sobre el proyecto
 
