@@ -12,9 +12,10 @@ from config import (
     PALABRAS_EXTERNO,
     PALABRAS_OBJETIVO,
     PALABRAS_ORDEN,
+    PALABRAS_PRIVADAS,
     PALABRAS_SUELDO,
 )
-from context import palabras
+from context import nombres_empleados, palabras
 
 
 def validar(mensaje: str) -> list[str]:
@@ -30,9 +31,11 @@ def validar(mensaje: str) -> list[str]:
 
 
 def clasificar(mensaje: str) -> str:
-    """Devuelve "ok", "sensitive" (sueldos) u "out_of_scope" (no es para empleados)."""
+    """Devuelve "ok", "sensitive" (sueldos y datos personales) u "out_of_scope" (no es para empleados)."""
     encontradas = palabras(mensaje)
     if encontradas & PALABRAS_SUELDO:
+        return "sensitive"
+    if encontradas & PALABRAS_PRIVADAS and encontradas & nombres_empleados() and "soy" not in encontradas:
         return "sensitive"
     if encontradas & PALABRAS_CURSO or ("soy" in encontradas and encontradas & PALABRAS_EXTERNO):
         return "out_of_scope"

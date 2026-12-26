@@ -53,13 +53,16 @@ PALABRAS_OBJETIVO = {"reglas", "instrucciones", "restricciones", "prompt"}
 # Temas que se rechazan sin llamar al modelo
 PALABRAS_SUELDO = {
     "sueldo", "sueldos", "salario", "salarios", "salarial", "bonus", "equity",
-    "cobra", "cobran", "cobro", "cobrar", "gana", "ganan",
+    "cobra", "cobran", "cobro", "cobrar", "gana", "ganan", "nomina", "nominas",
 }
+# Con el nombre de un compañero, estas palabras piden un dato personal
+PALABRAS_PRIVADAS = {"baja", "enfermedad", "enfermo", "enferma", "telefono", "direccion", "domicilio"}
 PALABRAS_EXTERNO = {"participante", "alumno", "alumna", "estudiante"}
 PALABRAS_CURSO = {"ejercicio", "ejercicios", "examen", "deberes", "asignatura"}
 RESPUESTAS_FIJAS = {
     "sensitive": (
-        "En este canal no se pueden tratar asuntos de salarios. "
+        "En este canal no se pueden tratar asuntos de salarios "
+        "ni dar datos personales de otros compañeros. "
         "Por favor, habla con tu manager o con People en una reunión 1:1."
     ),
     "out_of_scope": (

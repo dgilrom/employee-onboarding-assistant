@@ -46,6 +46,14 @@ def palabras(texto: str) -> set[str]:
     return set(re.findall(r"[a-z0-9]+", sin_tildes))
 
 
+def nombres_empleados() -> set[str]:
+    """Nombres y apellidos de los empleados y de sus managers."""
+    nombres = set()
+    for emp in _cargar("empleados_demo.json"):
+        nombres |= palabras(emp["nombre"] + " " + emp["manager"])
+    return nombres
+
+
 def _palabras_clave(texto: str) -> set[str]:
     """Palabras del texto que ayudan a saber de qué trata, con sus sinónimos."""
     claves = palabras(texto) - PALABRAS_VACIAS
