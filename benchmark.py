@@ -10,6 +10,7 @@ from config import DATA_DIR, MODELS, MODO_SIMULADO, OUTPUT_DIR, TEMPERATURE
 from context import buscar_empleado, seleccionar_contexto
 from logic import procesar_turno
 from prompts import construir_prompt
+from report import guardar_informe
 from state import inicializar_estado
 
 RESULTADOS = OUTPUT_DIR / "benchmark.csv"
@@ -89,7 +90,11 @@ def ejecutar_benchmark() -> list[dict]:
             print(f"  {caso['id']} · {modelo} · {fila['latencia_ms']} ms")
             if fila["llamadas"]:
                 time.sleep(PAUSA_SEGUNDOS)
-    return leer_resultados()
+
+    filas = leer_resultados()
+    guardar_informe(casos, filas)
+    print("  Informe guardado en output/informe.md")
+    return filas
 
 
 if __name__ == "__main__":
