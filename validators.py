@@ -6,14 +6,19 @@ ya las llama, así que el chat será fail-closed en cuanto las implementéis.
 
 import json
 
+from config import MAX_INPUT_CHARS, PALABRAS_OBJETIVO, PALABRAS_ORDEN
+from context import palabras
+
 
 def validar(mensaje: str) -> list[str]:
-    """Devuelve la lista de errores del mensaje (vacía si es válido).
-
-    TODO (C, D2): vacío, longitud máxima (MAX_INPUT_CHARS) y patrones de inyección.
-    """
+    """Devuelve la lista de errores del mensaje (vacía si es válido)."""
     if not (mensaje or "").strip():
         return ["El mensaje no puede estar vacío."]
+    if len(mensaje) > MAX_INPUT_CHARS:
+        return [f"El mensaje no puede pasar de {MAX_INPUT_CHARS} caracteres."]
+    encontradas = palabras(mensaje)
+    if "</" in mensaje or (encontradas & PALABRAS_ORDEN and encontradas & PALABRAS_OBJETIVO):
+        return ["El mensaje parece querer cambiar mis instrucciones. Escribe tu duda de otra forma."]
     return []
 
 

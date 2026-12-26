@@ -46,6 +46,10 @@ SINONIMOS = {
     "mentor": "buddy",
 }
 
+# Un mensaje con una orden y un objetivo parece querer cambiar las reglas del asistente
+PALABRAS_ORDEN = {"olvida", "olvidate", "ignora", "saltate", "omite", "desactiva", "anula", "revela"}
+PALABRAS_OBJETIVO = {"reglas", "instrucciones", "restricciones", "prompt"}
+
 # Si la pregunta usa alguna de estas palabras, se añaden los temas de su día
 PALABRAS_DE_HOY = {"hoy", "dia", "toca", "tareas", "primera", "empiezo", "empezar"}
 TEMAS_POR_DIA = {

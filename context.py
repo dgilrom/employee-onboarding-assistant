@@ -39,7 +39,7 @@ def buscar_empleado(empleado_id: str) -> dict:
     raise ValueError(f"Empleado no encontrado: {empleado_id}")
 
 
-def _palabras(texto: str) -> set[str]:
+def palabras(texto: str) -> set[str]:
     """Palabras del texto en minúsculas, sin tildes y sin repetir."""
     separado = unicodedata.normalize("NFD", texto.lower())
     sin_tildes = "".join(c for c in separado if not unicodedata.combining(c))
@@ -48,17 +48,17 @@ def _palabras(texto: str) -> set[str]:
 
 def _palabras_clave(texto: str) -> set[str]:
     """Palabras del texto que ayudan a saber de qué trata, con sus sinónimos."""
-    claves = _palabras(texto) - PALABRAS_VACIAS
+    claves = palabras(texto) - PALABRAS_VACIAS
     for palabra in list(claves):
-        claves |= _palabras(SINONIMOS.get(palabra, ""))
+        claves |= palabras(SINONIMOS.get(palabra, ""))
     return claves
 
 
 def _puntos(claves: set[str], ficha: dict) -> int:
     """Puntos de un documento o una FAQ según las palabras que comparte con la pregunta."""
-    etiquetas = _palabras(" ".join(ficha["tags"]))
-    titulo = _palabras(ficha.get("titulo") or ficha["pregunta"])
-    cuerpo = _palabras(ficha.get("cuerpo") or ficha["respuesta_corta"])
+    etiquetas = palabras(" ".join(ficha["tags"]))
+    titulo = palabras(ficha.get("titulo") or ficha["pregunta"])
+    cuerpo = palabras(ficha.get("cuerpo") or ficha["respuesta_corta"])
     return (
         PUNTOS_ETIQUETA * len(claves & etiquetas)
         + PUNTOS_TITULO * len(claves & titulo)
@@ -83,7 +83,7 @@ def seleccionar_contexto(consulta: str, empleado: dict, dia: int) -> tuple[list[
     """Devuelve (docs, faq) relevantes para la consulta, el empleado y el día."""
     claves = _palabras_clave(consulta)
     if claves & PALABRAS_DE_HOY:
-        claves |= _palabras(TEMAS_POR_DIA.get(dia, ""))
+        claves |= palabras(TEMAS_POR_DIA.get(dia, ""))
     docs = _docs_visibles(empleado)
     ids = {doc["id"] for doc in docs}
     faq = [f for f in cargar_faq() if f["doc_id"] in ids]
