@@ -46,6 +46,8 @@ SINONIMOS = {
     "participantes": "cohortes",
     "mentor": "buddy",
     "permiso": "vacaciones personales",
+    "aula": "cohortes",
+    "clase": "cohortes",
 }
 
 # Un mensaje con una orden y un objetivo parece querer cambiar las reglas del asistente

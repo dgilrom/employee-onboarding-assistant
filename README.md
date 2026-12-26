@@ -77,7 +77,7 @@ En cada pregunta se envían como máximo 3 documentos y 2 FAQ, no los 13 documen
 
 De la conversación se conservan los 4 últimos turnos.
 
-**Límites:** solo reconoce los sinónimos de `config.py`. Los documentos son cortos (el mayor tiene 413 caracteres), así que no se recortan. Si fueran largos, se dividirían en párrafos y se puntuaría cada párrafo por separado.
+**Límites:** solo reconoce los sinónimos de `config.py`, y para él «aula» y «aulas» son palabras distintas. Los documentos son cortos (el mayor tiene 413 caracteres), así que no se recortan. Si fueran largos, se dividirían en párrafos y se puntuaría cada párrafo por separado.
 
 ## Cómo se personaliza la respuesta
 
