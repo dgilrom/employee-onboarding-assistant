@@ -1,8 +1,4 @@
-"""Orquestación: turno de chat y checklist (dueño: B).
-
-STUB del día 1: el flujo completo ya funciona con los stubs de los demás
-módulos. Mantened las firmas de procesar_turno y generar_checklist.
-"""
+"""Orquestación: turno de chat y lista de tareas."""
 
 from config import RESPUESTAS_FIJAS, TEMAS_POR_DIA
 from context import seleccionar_contexto

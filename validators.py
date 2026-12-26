@@ -1,8 +1,4 @@
-"""Validación de entrada y clasificación de dominio (dueño: C).
-
-STUB del día 1: deja pasar casi todo. Mantened las firmas: logic.procesar_turno
-ya las llama, así que el chat será fail-closed en cuanto las implementéis.
-"""
+"""Valida los mensajes que entran y la lista de tareas que devuelve el modelo."""
 
 import json
 

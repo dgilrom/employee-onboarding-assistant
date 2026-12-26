@@ -1,4 +1,4 @@
-"""Constantes del asistente (dueño: B). Los cambios se piden por PR a B."""
+"""Constantes del asistente: modelos, límites, palabras clave y textos fijos."""
 
 import os
 from pathlib import Path
