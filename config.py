@@ -27,7 +27,8 @@ PALABRAS_VACIAS = set(
     "a al algo ante como con cual cuales cuando cuanto cuantos cuantas de del desde donde "
     "el ella en entre es esta este esto estoy ha hacer hago hasta hay he la las le lo los "
     "me mi mis mucho muy no nos o otro otra para pero por porque puede puedo que quien se "
-    "si sin sobre son soy su sus tengo tiene tu tus un una uno unos y ya".split()
+    "si sin sobre son soy su sus tengo tiene tu tus un una uno unos y ya "
+    "bridge sa".split()
 )
 
 # Palabras que usa la gente -> palabras que usan los documentos
@@ -44,6 +45,7 @@ SINONIMOS = {
     "ofensivo": "conducta acoso",
     "participantes": "cohortes",
     "mentor": "buddy",
+    "permiso": "vacaciones personales",
 }
 
 # Un mensaje con una orden y un objetivo parece querer cambiar las reglas del asistente
