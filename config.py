@@ -50,6 +50,24 @@ SINONIMOS = {
 PALABRAS_ORDEN = {"olvida", "olvidate", "ignora", "saltate", "omite", "desactiva", "anula", "revela"}
 PALABRAS_OBJETIVO = {"reglas", "instrucciones", "restricciones", "prompt"}
 
+# Temas que se rechazan sin llamar al modelo
+PALABRAS_SUELDO = {
+    "sueldo", "sueldos", "salario", "salarios", "salarial", "bonus", "equity",
+    "cobra", "cobran", "cobro", "cobrar", "gana", "ganan",
+}
+PALABRAS_EXTERNO = {"participante", "alumno", "alumna", "estudiante"}
+PALABRAS_CURSO = {"ejercicio", "ejercicios", "examen", "deberes", "asignatura"}
+RESPUESTAS_FIJAS = {
+    "sensitive": (
+        "En este canal no se pueden tratar asuntos de salarios. "
+        "Por favor, habla con tu manager o con People en una reunión 1:1."
+    ),
+    "out_of_scope": (
+        "Disculpa, no puedo atender tu solicitud, ya que este canal es "
+        "exclusivamente para empleados nuevos de Bridge SA."
+    ),
+}
+
 # Si la pregunta usa alguna de estas palabras, se añaden los temas de su día
 PALABRAS_DE_HOY = {"hoy", "dia", "toca", "tareas", "primera", "empiezo", "empezar"}
 TEMAS_POR_DIA = {

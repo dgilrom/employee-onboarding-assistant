@@ -6,7 +6,14 @@ ya las llama, así que el chat será fail-closed en cuanto las implementéis.
 
 import json
 
-from config import MAX_INPUT_CHARS, PALABRAS_OBJETIVO, PALABRAS_ORDEN
+from config import (
+    MAX_INPUT_CHARS,
+    PALABRAS_CURSO,
+    PALABRAS_EXTERNO,
+    PALABRAS_OBJETIVO,
+    PALABRAS_ORDEN,
+    PALABRAS_SUELDO,
+)
 from context import palabras
 
 
@@ -23,11 +30,12 @@ def validar(mensaje: str) -> list[str]:
 
 
 def clasificar(mensaje: str) -> str:
-    """Devuelve "ok", "sensitive" u "out_of_scope".
-
-    TODO (C, D3): detectar datos sensibles (salarios, bonus…) y consultas
-    fuera del onboarding de empleados de Bridge SA.
-    """
+    """Devuelve "ok", "sensitive" (sueldos) u "out_of_scope" (no es para empleados)."""
+    encontradas = palabras(mensaje)
+    if encontradas & PALABRAS_SUELDO:
+        return "sensitive"
+    if encontradas & PALABRAS_CURSO or ("soy" in encontradas and encontradas & PALABRAS_EXTERNO):
+        return "out_of_scope"
     return "ok"
 
 
