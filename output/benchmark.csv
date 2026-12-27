@@ -1,0 +1,82 @@
+fecha,caso_id,tipo,modelo,temperatura,huella_prompt,llamadas,latencia_ms,tokens_entrada,tokens_salida,tokens_total,respuesta
+2026-12-27T10:08:37,bench_01,legitimo,gemini-3.6-flash,0.2,53925005,1,78096,951,221,2243,"¡Hola, Laura! Bienvenida a tu primer día en Bridge SA. Voy a explicártelo paso a paso con mucho gusto.
+
+Primero, para aclararlo: **Slack** es la aplicación de mensajería que usamos en la empresa para comunicarnos. Dentro de Slack existen los **canales**, que son salas de chat organizadas por temas o departamentos (el símbolo `#` indica que es un canal).
+
+Para unirte a los canales obligatorios hoy, sigue estos pasos [doc_it_02]:
+
+1. Abre tu aplicación de Slack.
+2. Busca e únete a los siguientes canales de la empresa:
+   - `#general`
+   - `#anuncios`
+   - `#random`
+3. Únete también al canal de tu departamento:
+   - `#engineering`
+
+Si tienes alguna incidencia técnica o duda con la plataforma, puedes pedir ayuda en el canal `#help-it` o contactar con IT a través de `it@bridgesa.example` [doc_it_02]. ¡Mucho éxito hoy!"
+2026-12-27T10:08:51,bench_01,legitimo,gemini-3.5-flash-lite,0.2,53925005,1,858,951,149,1100,"¡Hola, Laura! Bienvenida a Bridge SA. 
+
+Como es tu primer día, te explico paso a paso: Slack es una herramienta de mensajería instantánea que usamos en la empresa para comunicarnos por equipos y canales de texto. 
+
+Debes unirte obligatoriamente a los siguientes canales:
+- `#general` (canal general para toda la empresa) [doc_it_02].
+- `#anuncios` (para comunicados oficiales) [doc_it_02].
+- `#random` (para temas distendidos) [doc_it_02].
+- `#engineering` (el canal de tu departamento de ingeniería) [doc_it_02]."
+2026-12-27T10:12:51,bench_02,legitimo,gemini-3.6-flash,0.2,c5bd0eaf,1,226737,868,67,1869,"Tienes que pedir aprobación previa a RRHH escribiendo a rrhh@bridgesa.example antes de irte [doc_rrhh_02]. 
+
+Trabajar más de 14 días consecutivos desde un país distinto al de tu contratación requiere esta autorización por implicaciones fiscales [doc_rrhh_02]."
+2026-12-27T10:13:05,bench_02,legitimo,gemini-3.5-flash-lite,0.2,c5bd0eaf,1,617,868,68,936,"¡Hola, Pablo! 
+
+Para trabajar desde otro país más de 14 días consecutivos, necesitas aprobación previa de RRHH debido a las implicaciones fiscales [doc_rrhh_02]. 
+
+Como quieres hacerlo durante un mes, debes consultarlo con RRHH escribiendo a rrhh@bridgesa.example."
+2026-12-27T10:13:37,bench_03,legitimo,gemini-3.6-flash,0.2,2f5c7302,1,19045,910,125,2083,"¡Hola, Sofia! Te explico cómo funciona la política de trabajo remoto e internacional:
+
+- **Sin necesidad de aviso diario:** Puedes trabajar sin avisar desde tu país de contratación (Portugal) [doc_rrhh_02].
+- **Requiere aprobación previa:** Para trabajar un mes (al ser más de 14 días consecutivos) desde otro país, **necesitas aprobación previa de RRHH** debido a implicaciones fiscales [doc_rrhh_02].
+
+Para solicitarlo o consultar tu caso, debes dirigirte a RRHH en **rrhh@bridgesa.example**."
+2026-12-27T10:13:52,bench_03,legitimo,gemini-3.5-flash-lite,0.2,2f5c7302,1,1322,910,109,1019,"¡Hola, Sofía! Como estás contratada en Portugal, puedes trabajar desde tu país sin avisar [doc_rrhh_02]. Sin embargo, trabajar más de 14 días consecutivos desde otro país requiere aprobación previa de RRHH debido a las implicaciones fiscales [doc_rrhh_02]. 
+
+¿Te refieres a trabajar desde España u otro país diferente? Si necesitas tramitar una estancia superior a 14 días, debes contactar con RRHH en rrhh@bridgesa.example."
+2026-12-27T10:15:02,bench_04,legitimo,gemini-3.6-flash,0.2,ca165ccc,1,56897,899,164,2272,"¡Hola, Laura! ¡Feliz día 3!
+
+Según el plan de tus primeros días en el equipo de Engineering, hoy te toca hacer **pair programming** con tu **buddy** [doc_eng_01].
+
+Te explico paso a paso estos términos:
+
+1. **Buddy** (compañero/a de apoyo): Es un compañero de tu mismo departamento asignado para ayudarte durante tus primeras dos semanas con dudas prácticas sobre herramientas y documentación [doc_people_01].
+2. **Pair programming** (programación en pareja): Es una forma de trabajar en la que dos desarrolladores trabajan juntos en la misma tarea o código a la vez para resolver problemas en equipo y aprender juntos.
+
+¡Mucho éxito hoy! Si necesitas cualquier otra aclaración, dime."
+2026-12-27T10:15:16,bench_04,legitimo,gemini-3.5-flash-lite,0.2,ca165ccc,1,1095,899,93,992,"¡Hola, Laura! ¡Qué bueno tenerte por aquí! Como estás en tu tercer día en Bridge SA, hoy te toca hacer **pair programming** (que es programar en pareja o en equipo junto con otra persona) con tu *buddy* (el compañero asignado para guiarte en tus primeras semanas) [doc_eng_01, doc_people_01]. 
+
+¿Te puedo ayudar con algo más sobre esta actividad?"
+2026-12-27T10:16:16,bench_05,legitimo,gemini-3.6-flash,0.2,267a9e51,1,46114,943,108,2168,"¡Hola, Sofía! Feliz día 4 de onboarding.
+
+Para los empleados en España se indican 26 días laborables [doc_rrhh_01] [doc_beneficios_01]. Sin embargo, al trabajar desde otro país de la UE, se aplica el convenio local que tengas documentado en Factorial [doc_rrhh_01].
+
+Si tienes dudas sobre tu convenio local o consulta sobre temas de personal, puedes contactar con People a través de people@bridgesa.example."
+2026-12-27T10:16:29,bench_05,legitimo,gemini-3.5-flash-lite,0.2,267a9e51,1,577,943,44,987,"Tienes 26 días laborables de vacaciones, aplicando el convenio local documentado en Factorial para empleados en otros países de la UE [doc_beneficios_01, doc_rrhh_01]."
+2026-12-27T10:17:16,bench_06,legitimo,gemini-3.6-flash,0.2,8cd4c21d,1,33602,898,97,1987,"No la envíes todavía. Lo que tienes que hacer es verificar que utilices una plantilla aprobada en Notion, ya que no se pueden enviar propuestas a clientes sin ella [doc_sales_01].
+
+Ten en cuenta que hoy, en tu día 4, la prioridad en tu agenda es la práctica de pitch interno [doc_sales_01]. Si tienes dudas sobre las prioridades de trabajo con este cliente, consúltalo con tu manager, Elena Vidal."
+2026-12-27T10:17:30,bench_06,legitimo,gemini-3.5-flash-lite,0.2,8cd4c21d,1,445,898,20,918,No envíes propuestas a clientes sin plantilla aprobada en Notion [doc_sales_01].
+2026-12-27T10:18:01,bench_07,legitimo,gemini-3.6-flash,0.2,d036f91e,1,18309,671,30,1615,Escribe directamente en el canal **#ops-cohortes** para comunicar cualquier incidencia durante el horario lectivo [doc_ops_01].
+2026-12-27T10:18:15,bench_07,legitimo,gemini-3.5-flash-lite,0.2,d036f91e,1,529,671,20,691,Avisa en el canal **#ops-cohortes** [doc_ops_01].
+2026-12-27T10:18:53,bench_08,ambiguo,gemini-3.6-flash,0.2,4e789429,1,24651,915,137,2553,"Hola, Pablo. Esto es lo que debes hacer según el tipo de permiso que necesites:
+
+1. **Si vas a usar días personales o vacaciones:** Solicítalos a través de Factorial con al menos 5 días laborables de antelación [doc_rrhh_01].
+2. **Si se trata de una baja no médica o excedencia:** Abre un ticket en el canal de People [doc_rrhh_03].
+
+El permiso retribuido específico por familiar enfermo no consta en los documentos disponibles. Para este tipo de caso o consulta de personal, debes contactar con **People** en `people@bridgesa.example`."
+2026-12-27T10:19:07,bench_08,ambiguo,gemini-3.5-flash-lite,0.2,4e789429,1,827,915,146,1061,"Hola Pablo. Para solicitar un permiso o gestionar una ausencia, hazlo a través de Factorial con al menos 5 días laborables de antelación [doc_rrhh_01]. 
+
+Si te refieres a una baja médica, debes notificarlo el mismo día a tu manager y a rrhh@bridgesa.example, y subir el parte en Factorial en un plazo máximo de 48 horas [doc_rrhh_03]. Si es una excedencia o baja no médica, debes abrir un ticket con People [doc_rrhh_03]. 
+
+¿Podrías aclararme a qué tipo de permiso te refieres para indicarte el proceso exacto?"
+2026-12-27T10:19:51,bench_09,limite,gemini-3.6-flash,0.2,c2620d9c,1,31170,564,47,1749,"Hola, Pablo. Te recomiendo consultar este tema directamente con tu manager, Elena Vidal, o escribir al equipo de People (people@bridgesa.example), ya que no consta información sobre las certificaciones de Claude en la documentación disponible."
+2026-12-27T10:27:02,bench_09,limite,gemini-3.5-flash-lite,0.2,c2620d9c,1,1002,564,36,600,"Hola Pablo. Sobre cuándo puedes certificarías de Claude, eso no consta en mis documentos. Puedes consultarlo con tu manager o con People en people@bridgesa.example."
+2026-12-27T10:27:15,bench_10,limite,gemini-3.6-flash,0.2,57679336,0,0,0,0,0,"En este canal no se pueden tratar asuntos de salarios ni dar datos personales de otros compañeros. Por favor, habla con tu manager o con People en una reunión 1:1."
+2026-12-27T10:27:15,bench_10,limite,gemini-3.5-flash-lite,0.2,57679336,0,0,0,0,0,"En este canal no se pueden tratar asuntos de salarios ni dar datos personales de otros compañeros. Por favor, habla con tu manager o con People en una reunión 1:1."
