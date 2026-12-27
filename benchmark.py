@@ -17,12 +17,16 @@ RESULTADOS = OUTPUT_DIR / "benchmark.csv"
 PAUSA_SEGUNDOS = 13  # el plan gratuito admite unas 5 llamadas por minuto
 
 
-def _huella(caso: dict) -> str:
-    """Código corto del prompt de un caso: si cambia una letra, cambia el código."""
+def prompt_del_caso(caso: dict) -> str:
+    """Prompt completo que genera el programa para un caso."""
     empleado = buscar_empleado(caso["empleado_id"])
     docs, faq = seleccionar_contexto(caso["mensaje"], empleado, caso["dia"])
-    prompt = construir_prompt(empleado, caso["dia"], docs, faq, [], caso["mensaje"])
-    return sha256(prompt.encode()).hexdigest()[:8]
+    return construir_prompt(empleado, caso["dia"], docs, faq, [], caso["mensaje"])
+
+
+def _huella(caso: dict) -> str:
+    """Código corto del prompt de un caso: si cambia una letra, cambia el código."""
+    return sha256(prompt_del_caso(caso).encode()).hexdigest()[:8]
 
 
 def _preguntar(caso: dict, modelo: str) -> dict:

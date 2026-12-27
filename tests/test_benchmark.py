@@ -1,5 +1,6 @@
 """Comprueba el benchmark con un modelo fingido y una carpeta temporal."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -48,3 +49,9 @@ class TestBenchmark(unittest.TestCase):
         with patch("benchmark.MODO_SIMULADO", True):
             self.assertEqual(self.ejecutar([]), ([], 0))
         self.assertFalse((self.carpeta / "benchmark.csv").exists())
+
+    def test_los_prompts_siguen_congelados(self):
+        ruta = benchmark.DATA_DIR / "preguntas_benchmark.json"
+        for caso in json.loads(ruta.read_text(encoding="utf-8")):
+            with self.subTest(caso["id"]):
+                self.assertEqual(caso["prompt"], benchmark.prompt_del_caso(caso))
