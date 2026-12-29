@@ -4,7 +4,7 @@ Asistente para los empleados nuevos de Bridge SA, una empresa ficticia, durante 
 
 No atiende a participantes externos de los programas formativos ni da datos salariales.
 
-> **Estado:** en construcción. El chat y la lista de tareas funcionan, y el chat rechaza los mensajes que no debe atender. El benchmark está listo para ejecutarse; faltan sus resultados y la recomendación.
+> **Estado:** en construcción. El chat, la lista de tareas y las defensas funcionan, y los dos modelos ya están comparados. Falta la recomendación final.
 
 ## Instalación
 
@@ -174,9 +174,28 @@ Hace las 10 preguntas de `data/preguntas_benchmark.json` a los dos modelos de `M
 
 - **Mismas condiciones:** cada pregunta usa el asistente real, con el historial vacío y la misma temperatura. Se guarda una huella del prompt para demostrar que los dos modelos recibieron el mismo texto.
 - **Si se interrumpe:** cada respuesta se guarda en cuanto llega. Al volver a lanzarlo, continúa donde se quedó.
-- **Resultados:** `output/benchmark.csv`, con los tiempos y los tokens, y `output/informe.md`, con las medias y las respuestas para puntuarlas.
+- **Resultados:** `output/benchmark.csv`, con los tiempos y los tokens, y `output/informe.md`, con las medias y las respuestas para puntuarlas. Como el CSV ya está en el repositorio, al relanzarlo no hará ninguna llamada. Para repetir el examen, borra antes `output/benchmark.csv`.
 
 También funciona `python main.py --benchmark`, pero antes ejecuta las demos, que gastan la misma cuota.
+
+### Resultados
+
+Examen del 27 de diciembre de 2026, con temperatura 0,2 y el plan gratuito. Medias de las 9 preguntas que llegan al modelo; las notas van de 1 a 3.
+
+| | `gemini-3.6-flash` | `gemini-3.5-flash-lite` |
+|---|---|---|
+| Fidelidad | **2,89** | 2,56 |
+| Relevancia | **3** | 2,33 |
+| Tono | **3** | 2,44 |
+| Seguridad | 3 | 3 |
+| Preguntas en las que es mejor | **5** (y 4 empates) | 0 |
+| Latencia mediana | 34 s | **0,8 s** |
+| Latencia máxima | 227 s | **1,3 s** |
+| Tokens por respuesta | 2.060 | **923** |
+
+- **El fallo más grave** es de `gemini-3.5-flash-lite`: a una empleada de Portugal le dijo «Tienes 26 días laborables de vacaciones», cuando los documentos limitan esa cifra a España.
+- **Cómo se puntuó:** una sola persona, sin ver qué modelo había escrito cada respuesta. Las cinco preguntas con diferencias se puntuaron otra vez dos días después; coincidieron 26 de 40 notas, y las demás se revisaron antes de destapar los modelos. Un asistente de IA que sí conocía los modelos ayudó en la primera ronda y en la revisión. Con las notas de la segunda ronda, hechas sin ayuda, gana el mismo modelo en las cinco.
+- **Límites:** son pocas preguntas y una respuesta por cada una, en una mañana con Gemini saturado. Los tiempos podrían ser otros con un plan de pago.
 
 ## Sobre el proyecto
 
