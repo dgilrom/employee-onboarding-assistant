@@ -8,7 +8,7 @@ No atiende a participantes externos de los programas formativos ni da datos sala
 
 ## Instalación
 
-Requisitos: Python 3.10 o superior y una clave gratuita de Gemini, que se crea en [Google AI Studio](https://aistudio.google.com/).
+Requisitos: Python 3.11 o superior (probado con 3.14) y una clave gratuita de Gemini, que se crea en [Google AI Studio](https://aistudio.google.com/).
 
 ```bash
 git clone https://github.com/dgilrom/employee-onboarding-assistant.git
