@@ -75,13 +75,20 @@ En cada pregunta se envían como máximo 3 documentos y 2 FAQ, no los 13 documen
 3. **Filtrar:** descarta los documentos de otros departamentos. Los de People e IT son comunes a toda la plantilla.
 4. **Puntuar:** 3 puntos por cada palabra que coincide en las etiquetas, 2 en el título y 1 en el texto. Se envían los que tienen más puntos; con 0 puntos no se envía ninguno.
 
-De la conversación se conservan los 4 últimos turnos.
-
 **Límites:** solo reconoce los sinónimos de `config.py`, y para él «aula» y «aulas» son palabras distintas. Los documentos son cortos (el mayor tiene 413 caracteres), así que no se recortan. Si fueran largos, se dividirían en párrafos y se puntuaría cada párrafo por separado.
+
+### Memoria de la conversación
+
+Gemini no recuerda nada entre una llamada y otra: en cada pregunta hay que volver a enviarle la conversación. Se guardan como máximo 4 turnos completos. Al llegar el quinto, `gemini-3.5-flash-lite` resume los 3 más antiguos y sus mensajes se borran. Desde entonces se envían el resumen y los turnos más recientes.
+
+- **Cuándo se resume:** en los turnos 5, 8, 11… Es una llamada más cada tres turnos.
+- **Qué no debe copiar:** normas, plazos, cifras ni datos de salud. Las normas se consultan siempre en los documentos.
+- **Si el resumen falla:** el chat contesta igual y se descarta el turno más antiguo.
+- **Límite:** si el resumen se equivoca, el error pasa a los siguientes. Solo se ha probado con una conversación real.
 
 ## Cómo se personaliza la respuesta
 
-`prompts.py` escribe el texto que recibe Gemini: las reglas y la política de escalado, la ficha de la persona, los documentos elegidos, los últimos turnos y la pregunta.
+`prompts.py` escribe el texto que recibe Gemini: las reglas y la política de escalado, la ficha de la persona, los documentos elegidos, el resumen de lo anterior, si lo hay, los últimos turnos y la pregunta.
 
 - **Perfil:** decide el tono, con los textos de `PERFILES` en `config.py`. El departamento decide los documentos.
 - **Día:** a «¿Qué me toca hacer hoy?», Laura recibe el día 1 la bienvenida, Slack y GitHub; el día 3, programar en pareja con su buddy.

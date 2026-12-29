@@ -17,6 +17,8 @@ DEPARTAMENTOS_COMUNES = {"people", "it"}  # sus documentos sirven a toda la plan
 MAX_DOCS = 3
 MAX_FAQ = 2
 MAX_HISTORY = 8  # 4 turnos = 4 pares usuario/asistente = 8 mensajes
+MENSAJES_A_RESUMIR = 6  # los 3 turnos más antiguos, cuando el historial está lleno
+MODEL_RESUMEN = "gemini-3.5-flash-lite"
 
 PUNTOS_ETIQUETA = 3
 PUNTOS_TITULO = 2
