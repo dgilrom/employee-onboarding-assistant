@@ -1,6 +1,6 @@
 """Orquestación: turno de chat y lista de tareas."""
 
-from config import RESPUESTAS_FIJAS, TEMAS_POR_DIA
+from config import MODEL, RESPUESTAS_FIJAS, TEMAS_POR_DIA
 from context import seleccionar_contexto
 from gemini_client import llamar_llm
 from prompts import construir_prompt, construir_prompt_checklist
@@ -39,7 +39,7 @@ def procesar_turno(state: dict, mensaje: str) -> dict:
 
     prompt = construir_prompt(empleado, dia, docs, faq, state["messages"], mensaje)
     try:
-        texto, metricas = llamar_llm(prompt)
+        texto, metricas = llamar_llm(prompt, model=state.get("model", MODEL))
     except RuntimeError as error:
         return respuesta_error("No he podido responder", [str(error)])
 
