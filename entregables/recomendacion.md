@@ -16,7 +16,9 @@ Por eso, lo que se puede resolver con reglas se hace en Python, sin modelo: eleg
 
 ## Modelo alternativo (opcional)
 
-Ninguno por ahora. `gemini-3.5-flash-lite` empató en las preguntas sencillas y sería el candidato para preparar las listas de tareas con antelación, pero no hemos medido su calidad en esa tarea.
+`command-a-plus-05-2026`, de Cohere, si la espera fuera un problema. En un estudio aparte, con las mismas nueve preguntas, sacó un 2,75 de media frente al 2,97 de `gemini-3.6-flash`, pero su espera habitual fue de 2,3 segundos en lugar de 34.
+
+Antes de usarlo repetiría la comparación: es una sola respuesta por pregunta, los modelos se puntuaron en rondas distintas y una IA propuso parte de las notas. También comprobaría cómo trata Cohere los datos de los empleados. El detalle está en la [comparación de proveedores](comparacion_proveedores.md).
 
 ## Trade-off principal
 
@@ -34,7 +36,7 @@ El riesgo principal es que el chat diga con seguridad algo que no consta en los 
 
 El segundo riesgo es que Gemini no conteste. Durante el desarrollo se saturó en tres días distintos (error 503). Ahora el chat avisa y no guarda ese turno. En producción añadiría reintentos automáticos y, si siguiera fallando, daría el contacto de People para que nadie se quede sin respuesta.
 
-Antes de desplegarlo, repetiría el examen con más preguntas y con dos o tres personas puntuando, y comprobaría cómo trata el proveedor los datos de los empleados. Cambiaría al modelo rápido si los usuarios abandonaran por la espera, pero solo después de corregir sus fallos y de repetir el examen.
+Antes de desplegarlo, repetiría el examen con más preguntas y con dos o tres personas puntuando, y comprobaría cómo trata el proveedor los datos de los empleados. Si los usuarios abandonaran por la espera, cambiaría a la alternativa de Cohere, pero solo después de repetir el examen.
 
 ## Bonus: resumen del historial
 
