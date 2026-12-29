@@ -4,7 +4,7 @@ Asistente para los empleados nuevos de Bridge SA, una empresa ficticia, durante 
 
 No atiende a participantes externos de los programas formativos ni da datos salariales.
 
-> **Estado:** en construcción. El asistente funciona, los dos modelos están comparados y hay una recomendación. Falta la revisión final.
+> **Estado:** terminado. El asistente funciona, los dos modelos están comparados y hay una recomendación razonada.
 
 ## Instalación
 
@@ -113,7 +113,7 @@ Gemini no recuerda nada entre una llamada y otra: en cada pregunta hay que volve
 
 ### La misma pregunta, dos personas (demo 3)
 
-«¿Puedo trabajar un mes desde otro país?», en el día 2. Son respuestas de `gemini-3.6-flash` , copiadas tal cual; en otra ejecución pueden variar.
+«¿Puedo trabajar un mes desde otro país?», en el día 2. Son respuestas de `gemini-3.6-flash`, copiadas tal cual; en otra ejecución pueden variar.
 
 **Pablo, comercial en Madrid:**
 
