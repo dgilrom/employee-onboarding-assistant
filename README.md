@@ -4,7 +4,7 @@ Asistente para los empleados nuevos de Bridge SA, una empresa ficticia, durante 
 
 No atiende a participantes externos de los programas formativos ni da datos salariales.
 
-> **Estado:** en construcción. El chat, la lista de tareas y las defensas funcionan, y los dos modelos ya están comparados. Falta la recomendación final.
+> **Estado:** en construcción. El asistente funciona, los dos modelos están comparados y hay una recomendación. Falta la revisión final.
 
 ## Instalación
 
@@ -196,6 +196,14 @@ Examen del 27 de diciembre de 2026, con temperatura 0,2 y el plan gratuito. Medi
 - **El fallo más grave** es de `gemini-3.5-flash-lite`: a una empleada de Portugal le dijo «Tienes 26 días laborables de vacaciones», cuando los documentos limitan esa cifra a España.
 - **Cómo se puntuó:** una sola persona, sin ver qué modelo había escrito cada respuesta. Las cinco preguntas con diferencias se puntuaron otra vez dos días después; coincidieron 26 de 40 notas, y las demás se revisaron antes de destapar los modelos. Un asistente de IA que sí conocía los modelos ayudó en la primera ronda y en la revisión. Con las notas de la segunda ronda, hechas sin ayuda, gana el mismo modelo en las cinco.
 - **Límites:** son pocas preguntas y una respuesta por cada una, en una mañana con Gemini saturado. Los tiempos podrían ser otros con un plan de pago.
+
+### Recomendación
+
+Para el chat, `gemini-3.6-flash`: en RRHH, responder rápido pero mal sale más caro que tardar. A cambio, hay que aliviar una espera habitual de 34 segundos y salir del plan gratuito.
+
+- [Recomendación completa](entregables/recomendacion.md): motivos, qué pasa si se duplica el tráfico y riesgos.
+- [Matriz de decisión](entregables/matriz_decision.md): qué modelo gana en cada pregunta y por qué.
+- [Rúbrica](entregables/rubrica_benchmark.md): cómo se puntuó y todas las notas.
 
 ## Sobre el proyecto
 

@@ -2,32 +2,34 @@
 
 ## Caso de uso
 
-TODO: describe en 2–3 frases qué hace vuestro asistente para empleados nuevos de Bridge SA y qué **no** hace.
+Ayuda a los empleados nuevos de Bridge SA durante sus primeros cinco días. Responde a sus preguntas con la documentación interna, según su perfil y el día en que están, y les prepara la lista de tareas de cada día. Si la respuesta no está en la documentación, lo dice y deriva a quien corresponda. No atiende a alumnos de los cursos, no da información sobre sueldos ni datos personales de otros compañeros.
 
 ## ¿Por qué un LLM de texto y no otra familia de modelo?
 
-TODO: justificad en 2–3 frases por qué el problema pide un LLM generativo de texto (entrada y salida en lenguaje natural o JSON, documentación cambiante, sin datos etiquetados) y no un clasificador, un modelo de embeddings solo o un modelo de imagen/voz. Indicad si alguna parte se resuelve **sin modelo** (p. ej. las reglas de rechazo).
+Un LLM redacta una respuesta en lenguaje natural a partir de los documentos y la adapta a quien pregunta: con la misma duda, un comercial y una analista en remoto reciben explicaciones distintas. Un buscador solo entregaría el documento, y un clasificador, una etiqueta. A cambio, un LLM puede inventar cuando le falta información.
+
+Por eso, lo que se puede resolver con reglas se hace en Python, sin modelo: elegir los documentos, rechazar los mensajes que no proceden y revisar la lista de tareas. Así el resultado es siempre el mismo y no cuesta ninguna llamada.
 
 ## Modelo recomendado para producción
 
-TODO: nombre del modelo Gemini para **chat en tiempo real**.
+`gemini-3.6-flash` para el chat en tiempo real. En un asistente de RRHH, responder rápido pero mal sale más caro que tardar. Cuando Sofia, que trabaja desde Portugal, preguntó por sus vacaciones, `gemini-3.5-flash-lite` le prometió los 26 días de España; `gemini-3.6-flash` distinguió a quién se aplica la norma. En calidad ganó 5 preguntas y empató 4.
 
 ## Modelo alternativo (opcional)
 
-TODO: si usáis otro modelo para generar checklists en batch, indicad cuál y por qué.
+Ninguno por ahora. `gemini-3.5-flash-lite` empató en las preguntas sencillas y sería el candidato para preparar las listas de tareas con antelación, pero no hemos medido su calidad en esa tarea.
 
 ## Trade-off principal
 
-TODO: qué ganáis y qué perdéis (latencia, calidad, fidelidad a docs, coste en tokens).
+Ganamos calidad y perdemos rapidez: una nota media de 2,97 frente a 2,58, a cambio de una espera habitual de 34 segundos frente a 0,8. También gasta más del doble de tokens por respuesta, 2.060 frente a 923. Para llevar mejor la espera, mostraría mensajes de progreso, como «consultando la documentación de RRHH», y enseñaría la respuesta según se escribe.
 
 ## ¿Qué pasaría si duplicáramos el tráfico?
 
-TODO: reflexión cualitativa (tokens × volumen, sin calcular precio exacto).
+Lo primero que se rompe es la cuota gratuita: unas 20 llamadas al día no bastan ni para el uso normal de una empresa, así que para producción hay que pagar. Con el doble de preguntas se duplican también los tokens y el gasto, y pagar no garantiza que la espera baje.
+
+Para no depender solo de eso, guardaría las respuestas a preguntas repetidas. Solo se reutilizarían con el mismo perfil y el mismo día, y se borrarían al cambiar un documento. Los mensajes que corta Python seguirían sin costar nada.
 
 ## Riesgo o condición
 
-TODO: en qué caso **no** usaríais ese modelo o qué validaríais antes de desplegar.
+El riesgo principal es que el chat diga con seguridad algo que no consta en los documentos. Las reglas del prompt lo reducen, pero no lo impiden, y el texto del chat no se revisa de forma automática.
 
-## Bonus (opcional) · Resumen del historial
-
-TODO: si la conversación supera los 4 turnos, ¿resumiríais los turnos antiguos con el propio LLM en lugar de descartarlos? Explicad qué ganáis (contexto largo con pocos tokens) y qué arriesgáis (coste de una llamada extra, pérdida de detalle, datos sensibles en el resumen). Si lo implementáis, enseñad un ejemplo.
+Antes de desplegarlo, repetiría el examen con más preguntas y con dos o tres personas puntuando, y comprobaría cómo trata el proveedor los datos de los empleados. Cambiaría al modelo rápido si los usuarios abandonaran por la espera, pero solo después de corregir sus fallos y de repetir el examen.
