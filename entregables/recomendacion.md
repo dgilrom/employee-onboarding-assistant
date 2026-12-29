@@ -26,10 +26,12 @@ Ganamos calidad y perdemos rapidez: una nota media de 2,97 frente a 2,58, a camb
 
 Lo primero que se rompe es la cuota gratuita: unas 20 llamadas al día no bastan ni para el uso normal de una empresa, así que para producción hay que pagar. Con el doble de preguntas se duplican también los tokens y el gasto, y pagar no garantiza que la espera baje.
 
-Para no depender solo de eso, guardaría las respuestas a preguntas repetidas. Solo se reutilizarían con el mismo perfil y el mismo día, y se borrarían al cambiar un documento. Los mensajes que corta Python seguirían sin costar nada.
+Para no depender solo de eso, guardaría las respuestas a preguntas repetidas. Solo se reutilizarían si coinciden el perfil, el departamento, la ubicación y el día. Se guardarían sin el nombre del empleado y se borrarían al cambiar un documento. Los mensajes que corta Python seguirían sin costar nada.
 
 ## Riesgo o condición
 
 El riesgo principal es que el chat diga con seguridad algo que no consta en los documentos. Las reglas del prompt lo reducen, pero no lo impiden, y el texto del chat no se revisa de forma automática.
+
+El segundo riesgo es que Gemini no conteste. Durante el desarrollo se saturó en tres días distintos (error 503). Ahora el chat avisa y no guarda ese turno. En producción añadiría reintentos automáticos y, si siguiera fallando, daría el contacto de People para que nadie se quede sin respuesta.
 
 Antes de desplegarlo, repetiría el examen con más preguntas y con dos o tres personas puntuando, y comprobaría cómo trata el proveedor los datos de los empleados. Cambiaría al modelo rápido si los usuarios abandonaran por la espera, pero solo después de corregir sus fallos y de repetir el examen.
