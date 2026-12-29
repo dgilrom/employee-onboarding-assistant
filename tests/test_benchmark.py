@@ -13,6 +13,7 @@ METRICAS = {"elapsed_ms": 100, "prompt_tokens": 10, "output_tokens": 5, "total_t
 
 class TestBenchmark(unittest.TestCase):
     def setUp(self):
+        # Trabajo en una carpeta temporal para no tocar mis resultados de verdad
         temporal = tempfile.TemporaryDirectory()
         self.addCleanup(temporal.cleanup)
         self.carpeta = Path(temporal.name)
@@ -51,6 +52,7 @@ class TestBenchmark(unittest.TestCase):
         self.assertFalse((self.carpeta / "benchmark.csv").exists())
 
     def test_los_prompts_siguen_congelados(self):
+        # Si este test falla, he cambiado el prompt y tengo que deshacerlo o repetir el examen
         ruta = benchmark.DATA_DIR / "preguntas_benchmark.json"
         for caso in json.loads(ruta.read_text(encoding="utf-8")):
             with self.subTest(caso["id"]):

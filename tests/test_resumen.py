@@ -14,6 +14,7 @@ class TestResumen(unittest.TestCase):
         """Tiene una conversación; apunta en self.llamadas cada modelo con su prompt."""
         self.llamadas = []
 
+        # Finjo los dos modelos con una sola función y los distingo por su nombre
         def modelo_fingido(prompt, *, model):
             self.llamadas.append((model, prompt))
             if model == MODEL_RESUMEN and falla_resumen:

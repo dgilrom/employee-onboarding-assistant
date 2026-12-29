@@ -26,6 +26,7 @@ class TestCohere(unittest.TestCase):
             return_value=io.BytesIO(json.dumps(RESPUESTA).encode()), side_effect=fallo
         )
         with (
+            # Pongo una clave fingida para que el test nunca use la mía
             patch.dict("os.environ", {"COHERE_API_KEY": clave}),
             patch("cohere_client.request.urlopen", self.urlopen),
         ):

@@ -20,6 +20,7 @@ def validar(mensaje: str) -> list[str]:
         return ["El mensaje no puede estar vacío."]
     if len(mensaje) > MAX_INPUT_CHARS:
         return [f"El mensaje no puede pasar de {MAX_INPUT_CHARS} caracteres."]
+    # Con «</» alguien podría cerrar una etiqueta del prompt y colar su propio texto
     encontradas = palabras(mensaje)
     if "</" in mensaje or (encontradas & PALABRAS_ORDEN and encontradas & PALABRAS_OBJETIVO):
         return ["El mensaje parece querer cambiar mis instrucciones. Escribe tu duda de otra forma."]
@@ -31,6 +32,8 @@ def clasificar(mensaje: str) -> str:
     encontradas = palabras(mensaje)
     if encontradas & PALABRAS_SUELDO:
         return "sensitive"
+    # Con «soy» entiendo que habla de sí mismo: «soy Laura y estoy de baja» debe pasar.
+    # Sé que alguien podría usarlo para engañarme; en ese caso confío en las reglas del prompt
     if encontradas & PALABRAS_PRIVADAS and encontradas & nombres_empleados() and "soy" not in encontradas:
         return "sensitive"
     if encontradas & PALABRAS_CURSO or ("soy" in encontradas and encontradas & PALABRAS_EXTERNO):
@@ -40,6 +43,7 @@ def clasificar(mensaje: str) -> str:
 
 def leer_json(texto: str) -> dict | None:
     """Convierte la respuesta del modelo en un diccionario, o None si no es un JSON válido."""
+    # El modelo puede rodear el JSON con texto o comillas: me quedo con lo que va de { a }
     inicio, fin = texto.find("{"), texto.rfind("}")
     try:
         return json.loads(texto[inicio : fin + 1])
@@ -49,6 +53,7 @@ def leer_json(texto: str) -> dict | None:
 
 def validar_checklist(checklist: dict, empleado_id: str, dia: int, ids_enviados: list[str]) -> list[str]:
     """Devuelve los errores de la lista de tareas (vacía si es válida)."""
+    # Junto todos los errores en vez de parar en el primero, para saber todo lo que falla
     errores = []
     if checklist.get("empleado_id") != empleado_id:
         errores.append("El empleado no es el que se pidió.")
@@ -64,8 +69,10 @@ def validar_checklist(checklist: dict, empleado_id: str, dia: int, ids_enviados:
         if not isinstance(tarea, dict) or not tarea.get("id") or not tarea.get("titulo"):
             errores.append(f"La tarea {numero} no tiene id o título.")
             continue
+        # Exijo False exacto: si el campo falta o es un texto, tampoco lo doy por bueno
         if tarea.get("completada") is not False:
             errores.append(f"La tarea {numero} no está como pendiente.")
+        # Compruebo que el documento es uno de los que envié, no que la tarea sea de ese día
         if tarea.get("fuente_doc") not in ids_enviados:
             errores.append(f"La tarea {numero} cita un documento que no se envió: {tarea.get('fuente_doc')}.")
     return errores

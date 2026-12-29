@@ -14,7 +14,7 @@ from report import guardar_informe
 from state import inicializar_estado
 
 RESULTADOS = OUTPUT_DIR / "benchmark.csv"
-PAUSA_SEGUNDOS = 13  # el plan gratuito admite unas 5 llamadas por minuto
+PAUSA_SEGUNDOS = 13  # espero entre llamadas: el plan gratuito admite 5 por minuto
 
 
 def prompt_del_caso(caso: dict) -> str:
@@ -26,11 +26,13 @@ def prompt_del_caso(caso: dict) -> str:
 
 def _huella(caso: dict) -> str:
     """Código corto del prompt de un caso: si cambia una letra, cambia el código."""
+    # Con esta huella demuestro que los dos modelos recibieron el mismo prompt
     return sha256(prompt_del_caso(caso).encode()).hexdigest()[:8]
 
 
 def _preguntar(caso: dict, modelo: str) -> dict:
     """Hace una pregunta con el historial vacío y devuelve la fila del resultado."""
+    # Empiezo cada pregunta de cero, para que una respuesta no influya en la siguiente
     state = inicializar_estado(buscar_empleado(caso["empleado_id"]), caso["dia"])
     state["model"] = modelo
     data = procesar_turno(state, caso["mensaje"])["data"]
@@ -66,6 +68,7 @@ def _guardar(fila: dict) -> None:
     """Añade una fila al CSV; si es la primera, escribe también la cabecera."""
     OUTPUT_DIR.mkdir(exist_ok=True)
     es_nuevo = not RESULTADOS.exists()
+    # Con "a" añado al final sin borrar lo anterior: si algo se corta, no pierdo lo ya hecho
     with RESULTADOS.open("a", encoding="utf-8", newline="") as archivo:
         escritor = csv.DictWriter(archivo, fieldnames=list(fila))
         if es_nuevo:
@@ -80,6 +83,7 @@ def ejecutar_benchmark() -> list[dict]:
         return []
 
     casos = json.loads((DATA_DIR / "preguntas_benchmark.json").read_text(encoding="utf-8"))
+    # Incluyo la huella: si cambiara el prompt, volvería a hacer la pregunta
     hechas = {(f["caso_id"], f["modelo"], f["huella_prompt"]) for f in leer_resultados()}
     for caso in casos:
         for modelo in MODELS:
@@ -87,6 +91,7 @@ def ejecutar_benchmark() -> list[dict]:
                 continue
             try:
                 fila = _preguntar(caso, modelo)
+            # Paro en el primer fallo: si es la cuota, seguir solo gastaría más llamadas
             except RuntimeError as error:
                 print(f"  Parado en {caso['id']} con {modelo}: {error}")
                 return leer_resultados()

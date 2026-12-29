@@ -14,6 +14,7 @@ RESPUESTA = {"response": "Hola, Laura.", "prompt_eval_count": 20, "eval_count": 
 class TestOllama(unittest.TestCase):
     def llamar(self, **opciones) -> tuple[tuple[str, dict], dict]:
         """Llama al cliente; devuelve su resultado y los datos que envió a Ollama."""
+        # Con BytesIO imito la respuesta que llegaría de Ollama, sin tenerlo abierto
         contestacion = io.BytesIO(json.dumps(RESPUESTA).encode())
         with patch("ollama_client.request.urlopen", return_value=contestacion) as urlopen:
             resultado = llamar_ollama("Saluda a Laura", model="gemma3:4b", **opciones)

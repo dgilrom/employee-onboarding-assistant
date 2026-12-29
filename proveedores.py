@@ -15,12 +15,14 @@ from prompts import construir_prompt_checklist
 from validators import clasificar, leer_json, validar_checklist
 
 RESULTADOS = OUTPUT_DIR / "proveedores.csv"
+# Emparejo cada modelo con la función que lo llama: las tres se usan igual
 MODELOS = {
     "command-a-plus-05-2026": llamar_cohere,
     "gemma3:4b": llamar_ollama,
     MODEL: llamar_llm,
 }
-LISTAS = [("emp_01", 1), ("emp_02", 2), ("emp_04", 4)]  # empleado y día
+# Empleado y día. Incluyo a Miguel Ángel (emp_04) porque su día 4 casi no está documentado
+LISTAS = [("emp_01", 1), ("emp_02", 2), ("emp_04", 4)]
 
 
 def preparar_pruebas() -> list[dict]:
@@ -47,6 +49,7 @@ def revisar_lista(texto: str, lista: tuple) -> str:
     checklist = leer_json(texto)
     if checklist is None:
         return "No es un JSON válido."
+    # Con el * reparto la tupla: empleado, día y documentos enviados
     return " ".join(validar_checklist(checklist, *lista)) or "correcta"
 
 
@@ -88,6 +91,7 @@ def _preguntar(prueba: dict, modelo: str) -> dict:
 
 def comparar() -> None:
     """Hace las pruebas que falten. Si un proveedor falla, sigue con los demás."""
+    # Me salto lo que ya está guardado, para no repetir llamadas
     hechas = {(f["prueba"], f["modelo"]) for f in leer_resultados()}
     for modelo in MODELOS:
         if modelo == MODEL and MODO_SIMULADO:
@@ -95,14 +99,14 @@ def comparar() -> None:
             continue
         for prueba in preparar_pruebas():
             if modelo == MODEL and "lista" not in prueba:
-                continue  # sus respuestas ya están en benchmark.csv
+                continue  # ya tengo sus respuestas en benchmark.csv
             if (prueba["id"], modelo) in hechas:
                 continue
             try:
                 fila = _preguntar(prueba, modelo)
             except RuntimeError as error:
                 print(f"  {modelo}, parado en {prueba['id']}: {error}")
-                break
+                break  # dejo este modelo y sigo con el siguiente
             _guardar(fila)
             print(f"  {modelo} · {prueba['id']} · {fila['latencia_ms'] / 1000:.1f} s", flush=True)
 

@@ -41,6 +41,7 @@ def main() -> None:
     imprimir_resultado(generar_checklist(buscar_empleado("emp_01"), dia=1))
 
     titulo("3) Mismo mensaje — comercial vs remoto UE")
+    # Hago la misma pregunta a dos personas para enseñar que la respuesta se adapta
     for emp_id in ("emp_02", "emp_03"):
         state = inicializar_estado(buscar_empleado(emp_id), dia_onboarding=2)
         imprimir_resultado(procesar_turno(state, "¿Puedo trabajar un mes desde otro país?"))

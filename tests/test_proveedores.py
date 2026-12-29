@@ -16,6 +16,7 @@ class TestProveedores(unittest.TestCase):
     def setUp(self):
         temporal = tempfile.TemporaryDirectory()
         self.addCleanup(temporal.cleanup)
+        # Cambio los tres modelos por imitaciones que solo cuentan cuántas veces los llaman
         self.modelos = {m: Mock(return_value=("{}", METRICAS)) for m in ("cohere", "gemma", MODEL)}
         for nombre, valor in {
             "OUTPUT_DIR": Path(temporal.name),

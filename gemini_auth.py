@@ -9,6 +9,7 @@ from config import BASE_DIR
 
 def cargar_api_key() -> str:
     """Devuelve la clave de Gemini o avisa si falta."""
+    # Leo la clave de .env, que no se sube a GitHub; nunca la escribo en el código
     load_dotenv(BASE_DIR / ".env")
     clave = os.getenv("GEMINI_API_KEY", "").strip()
     if not clave:
