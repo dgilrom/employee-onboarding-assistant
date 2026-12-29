@@ -46,6 +46,21 @@ Para ejecutar los tests, que no gastan cuota:
 python -m unittest
 ```
 
+## Proveedor y modelos
+
+El proveedor es Google Gemini, con el plan gratuito.
+
+| Tarea | Modelo | Límite gratuito* |
+|---|---|---|
+| Contestar en el chat y preparar la lista de tareas | `gemini-3.6-flash` | 5 llamadas por minuto y 20 al día |
+| Resumir los turnos antiguos | `gemini-3.5-flash-lite` | 15 por minuto y 500 al día |
+
+\* Los que mostraba la consola de Google el 29 de diciembre de 2026. Pueden cambiar.
+
+`python main.py` gasta 5 llamadas del primer modelo, así que solo se puede lanzar unas 4 veces al día.
+
+Los modelos se eligen en `config.py`. Con el proveedor solo hablan `gemini_client.py` y `gemini_auth.py`: para usar otro, habría que cambiar esos dos archivos y los nombres de los modelos, pero no el resto.
+
 ## Política de escalado
 
 El asistente solo responde con lo que está en la documentación. Ante cada mensaje sigue este orden:
@@ -211,6 +226,17 @@ Para el chat, `gemini-3.6-flash`: en RRHH, responder rápido pero mal sale más 
 - [Recomendación completa](entregables/recomendacion.md): motivos, qué pasa si se duplica el tráfico y riesgos.
 - [Matriz de decisión](entregables/matriz_decision.md): qué modelo gana en cada pregunta y por qué.
 - [Rúbrica](entregables/rubrica_benchmark.md): cómo se puntuó y todas las notas.
+
+## Cambios respecto a la estructura propuesta
+
+Se mantienen los módulos y las funciones que pedía el reto. Lo que cambia:
+
+| Cambio | Motivo |
+|---|---|
+| Carpeta `tests/`, con 34 tests | Comprobar el programa sin gastar cuota |
+| `MODO_SIMULADO` en `.env` | Desarrollar y probar las demos sin llamar a Gemini |
+| Resumen de los turnos antiguos | Es el bonus del reto |
+| Sin `casos_trampa_ejemplo.json` ni `plantilla_preguntas_benchmark.json` | Eran ejemplos y el programa no los usa |
 
 ## Sobre el proyecto
 
