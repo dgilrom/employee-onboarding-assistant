@@ -227,15 +227,31 @@ Para el chat, `gemini-3.6-flash`: en RRHH, responder rápido pero mal sale más 
 - [Matriz de decisión](entregables/matriz_decision.md): qué modelo gana en cada pregunta y por qué.
 - [Rúbrica](entregables/rubrica_benchmark.md): cómo se puntuó y todas las notas.
 
+### Otros proveedores (opcional)
+
+Un estudio aparte compara `gemini-3.6-flash` con un modelo de Cohere y con `gemma3:4b`, que se ejecuta en el propio ordenador con Ollama. Gemini obtiene la mejor nota y Cohere queda como alternativa si la espera fuera un problema: [comparación de proveedores](entregables/comparacion_proveedores.md).
+
+**El asistente no necesita nada de esto.** Las respuestas ya están en `output/proveedores.csv`. Para repetir el estudio, borra antes ese archivo y prepara:
+
+- **Cohere:** una clave gratuita de [su panel](https://dashboard.cohere.com/), en `COHERE_API_KEY` dentro de `.env`.
+- **Gemma:** el modelo no viene con el proyecto. Instala [Ollama](https://ollama.com/) y descárgalo con `ollama pull gemma3:4b` (3,3 GB). Los tiempos dependen de cada ordenador.
+
+```bash
+python proveedores.py
+```
+
+Si falta alguno, los demás siguen. Con `MODO_SIMULADO=1` se salta Gemini.
+
 ## Cambios respecto a la estructura propuesta
 
 Se mantienen los módulos y las funciones que pedía el reto. Lo que cambia:
 
 | Cambio | Motivo |
 |---|---|
-| Carpeta `tests/`, con 34 tests | Comprobar el programa sin gastar cuota |
+| Carpeta `tests/`, con 48 tests | Comprobar el programa sin gastar cuota |
 | `MODO_SIMULADO` en `.env` | Desarrollar y probar las demos sin llamar a Gemini |
 | Resumen de los turnos antiguos | Es el bonus del reto |
+| `proveedores.py`, `cohere_client.py` y `ollama_client.py` | Estudio opcional entre proveedores |
 | Sin `casos_trampa_ejemplo.json` ni `plantilla_preguntas_benchmark.json` | Eran ejemplos y el programa no los usa |
 
 ## Sobre el proyecto
