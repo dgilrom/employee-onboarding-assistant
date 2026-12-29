@@ -46,4 +46,4 @@ Antes, el chat solo recordaba los cuatro últimos turnos: al llegar el quinto, e
 
 **Qué se arriesga.** Si el resumen se equivoca, el error se arrastra: los mensajes originales ya no están y cada resumen parte del anterior. Por eso le pedimos que no copie normas, plazos ni cifras, que se consultan siempre en los documentos. Además, cuesta una llamada más cada tres turnos. Si esa llamada falla, el chat sigue funcionando y olvida el turno más antiguo, como antes.
 
-Lo hemos probado con una sola conversación real: demuestra que funciona, no que resuma siempre bien. Lo activaría en producción, pero antes lo probaría con más conversaciones y revisaría los resúmenes a mano.
+Lo he probado con una sola conversación real: demuestra que funciona, no que resuma siempre bien. Lo activaría en producción, pero antes lo probaría con más conversaciones y revisaría los resúmenes a mano.
