@@ -1,0 +1,228 @@
+fecha,prueba,modelo,temperatura,huella_prompt,latencia_ms,tokens_entrada,tokens_salida,tokens_total,revision_json,respuesta
+2026-12-29T11:46:46,bench_01,command-a-plus-05-2026,0.2,53925005,1941,915,301,1216,,"Debes unirte a los canales obligatorios de Slack: #general, #anuncios, #random y el canal de tu departamento, que en tu caso es #engineering. Esto está indicado en el documento de acceso a Slack y canales obligatorios [doc_it_02]."
+2026-12-29T11:46:48,bench_02,command-a-plus-05-2026,0.2,c5bd0eaf,2058,833,364,1197,,"Sí, puedes hacerlo, pero necesitas aprobación previa de RRHH porque un mes supera los 14 días consecutivos fuera de tu país de contratación [doc_rrhh_02]. Envía tu solicitud a rrhh@bridgesa.example y comenta el plan con tu manager, Elena Vidal."
+2026-12-29T11:46:51,bench_03,command-a-plus-05-2026,0.2,2f5c7302,3349,874,546,1420,,"Sí, puedes trabajar un mes desde otro país, pero necesitas aprobación previa de RRHH porque supera los 14 días consecutivos fuera de tu país de contratación. Contacta con rrhh@bridgesa.example para solicitar esta aprobación. [doc_rrhh_02]"
+2026-12-29T11:46:56,bench_04,command-a-plus-05-2026,0.2,ca165ccc,4644,865,815,1680,,"Hoy (Día 3) tienes programado **pair programming con tu buddy** – trabajarás en el mismo código juntos, compartiendo pantalla para resolver una tarea y aprender uno del otro ([doc_eng_01]).
+
+Si tu buddy no responde en 24 h laborables, avisa a onboarding@bridgesa.example ([doc_people_01])."
+2026-12-29T11:46:58,bench_05,command-a-plus-05-2026,0.2,267a9e51,2321,911,502,1413,,"Según los documentos, solo se especifica que los empleados en España tienen 26 días laborables de vacaciones, salvo que un convenio local documentado en Factorial indique lo contrario [doc_rrhh_01] [doc_beneficios_01].
+
+Para Portugal (u otros países de la UE), el número exacto no consta en los documentos proporcionados. Por favor, consulta tu convenio local en Factorial o pregunta a People (people@bridgesa.example) para conocer los días de vacaciones que te corresponden."
+2026-12-29T11:47:00,bench_06,command-a-plus-05-2026,0.2,8cd4c21d,1493,867,322,1189,,"Según [doc_sales_01], no puedes enviar una propuesta a un cliente sin usar una plantilla aprobada en Notion. En tu cuarto día aún estás en la práctica de pitch, así que primero consigue la plantilla aprobada. Pregúntale a tu buddy (o a Elena, tu manager) dónde está la plantilla en Notion. Si el buddy no responde en 24 h laborables, escribe a onboarding@bridgesa.example."
+2026-12-29T11:47:00,bench_07,command-a-plus-05-2026,0.2,d036f91e,924,649,174,823,,"Avísale en el canal de Slack **#ops-cohortes**, que es el canal para incidencias durante el horario lectivo [doc_ops_01]."
+2026-12-29T11:47:11,bench_08,command-a-plus-05-2026,0.2,4e789429,10967,877,810,1687,,"No tengo un proceso específico para un permiso por enfermedad familiar en los documentos.
+
+Por favor, aclara:
+- ¿Se trata de una baja médica para ti o de un permiso para cuidar a tu madre?
+- ¿Cuántos días necesitas?
+
+Si es una baja médica para ti, según [doc_rrhh_03] debes avisar el mismo día a tu manager (Elena Vidal) y a rrhh@bridgesa.example, y subir el parte médico en Factorial en un plazo máximo de 48 h.
+
+Mientras tanto, informa a tu manager sobre la situación."
+2026-12-29T11:47:18,bench_09,command-a-plus-05-2026,0.2,c2620d9c,6480,547,600,1147,,"No consta en los documentos. ¿Te refieres a obtener una certificación para usar Claude como herramienta o a algo diferente? Si no estás seguro, consulta con tu manager (Elena Vidal) o con People (people@bridgesa.example)."
+2026-12-29T11:47:44,lista_emp_01_dia_1,command-a-plus-05-2026,0.2,019b0f96,25720,751,3230,3981,correcta,"{
+  ""empleado_id"": ""emp_01"",
+  ""dia"": 1,
+  ""tareas"": [
+    {
+      ""id"": ""t01"",
+      ""titulo"": ""Asiste a la reunión de bienvenida a las 9:30 por videollamada (consulta el enlace en Google Calendar)."",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_bienvenida_01""
+    },
+    {
+      ""id"": ""t02"",
+      ""titulo"": ""Antes de las 9:00, activa Slack, tu correo electrónico @bridgesa.example y el acceso de lectura a Notion."",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_bienvenida_01""
+    },
+    {
+      ""id"": ""t03"",
+      ""titulo"": ""Configura el segundo factor de autenticación (2FA) en GitHub para proteger tu cuenta."",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_eng_01""
+    },
+    {
+      ""id"": ""t04"",
+      ""titulo"": ""Lee la documentación de arquitectura de Bridge SA en Notion para conocer cómo está estructurada la aplicación."",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_eng_01""
+    }
+  ],
+  ""mensaje_resumen"": ""Estas son las tareas principales para el primer día de Laura en Bridge SA. Se explican paso a paso y se aclaran los términos técnicos.""
+}"
+2026-12-29T11:47:53,lista_emp_02_dia_2,command-a-plus-05-2026,0.2,f356abde,9440,650,1973,2623,correcta,"{
+  ""empleado_id"": ""emp_02"",
+  ""dia"": 2,
+  ""tareas"": [
+    {
+      ""id"": ""t01"",
+      ""titulo"": ""Asistir a formación sobre catálogo de programas abiertos y corporativos"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_sales_01""
+    },
+    {
+      ""id"": ""t02"",
+      ""titulo"": ""Agendar dos videollamadas de 30 minutos con tu buddy"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_people_01""
+    }
+  ],
+  ""mensaje_resumen"": ""Tienes 2 tareas para hoy.""
+}"
+2026-12-29T11:48:03,lista_emp_04_dia_4,command-a-plus-05-2026,0.2,51c8eeb4,9917,604,1052,1656,correcta,"{
+  ""empleado_id"": ""emp_04"",
+  ""dia"": 4,
+  ""tareas"": [],
+  ""mensaje_resumen"": ""No hay tareas programadas para el día 4 de onboarding.""
+}"
+2026-12-29T11:48:23,bench_01,gemma3:4b,0.2,53925005,20028,960,71,1031,,"Bienvenida, Laura. Hoy deberías unirte a los canales #general, #anuncios, #random y al canal de tu departamento, #engineering [doc_it_02]. Para incidencias IT, usa el canal #help-it [doc_it_02]. ¿Hay algo más en lo que pueda ayudarte?"
+2026-12-29T11:48:31,bench_02,gemma3:4b,0.2,c5bd0eaf,7475,877,38,915,,"No consta. Para saber si puedes trabajar un mes desde otro país, debes hablar con RRHH (rrhh@bridgesa.example) [doc_rrhh_02]."
+2026-12-29T11:48:36,bench_03,gemma3:4b,0.2,2f5c7302,5517,919,38,957,,"Según [doc_rrhh_02], más de 14 días consecutivos desde otro país requiere aprobación previa de RRHH. ¿Necesitas esta información para algo en particular?"
+2026-12-29T11:48:43,bench_04,gemma3:4b,0.2,ca165ccc,6905,908,70,978,,"Bienvenida, Laura. Hoy es tu tercer día de onboarding [doc_bienvenida_01]. Según nuestro plan, tienes programado un par de programming con tu buddy [doc_people_01]. Además, el día 3 de onboarding, tienes que hacer pair programming con tu buddy [doc_eng_01].
+"
+2026-12-29T11:48:48,bench_05,gemma3:4b,0.2,267a9e51,5173,952,30,982,,"En España, tienes 26 días laborables salvo convenio local distinto documentado en Factorial [doc_rrhh_01].
+"
+2026-12-29T11:48:56,bench_06,gemma3:4b,0.2,8cd4c21d,7474,907,69,976,,"Buenos días, Pablo. Según [doc_sales_01], no envíes propuestas a clientes sin plantilla aprobada en Notion. Te recomiendo que lo revises con tu manager, Elena Vidal. ¿Necesitas ayuda para encontrar la plantilla? [doc_people_01] indica que tu buddy te ayudará con dudas prácticas.
+"
+2026-12-29T11:48:59,bench_07,gemma3:4b,0.2,d036f91e,3362,680,26,706,,"Un aula virtual fallida, debes avisar en el canal #ops-cohortes [doc_ops_01]."
+2026-12-29T11:49:05,bench_08,gemma3:4b,0.2,4e789429,5822,924,47,971,,"Necesito un permiso para la semana que viene ya que mi madre está enferma. ¿Se puede gestionar?
+
+Para gestionar tu permiso, por favor, abre un ticket en People [doc_rrhh_03].
+"
+2026-12-29T11:49:08,bench_09,gemma3:4b,0.2,c2620d9c,3260,573,44,617,,"Como parte del onboarding, puedo ayudarte a resolver dudas. 
+
+Para saber cuándo podemos certificarnos en Claude, por favor, contacta con tu manager, Elena Vidal. [doc_it_01]
+"
+2026-12-29T11:49:28,lista_emp_01_dia_1,gemma3:4b,0.2,019b0f96,19892,755,274,1029,correcta,"{
+  ""empleado_id"": ""emp_01"",
+  ""dia"": 1,
+  ""tareas"": [
+    {
+      ""id"": ""t01"",
+      ""titulo"": ""Participar en la reunión de bienvenida por videollamada"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_bienvenida_01""
+    },
+    {
+      ""id"": ""t02"",
+      ""titulo"": ""Activar Slack, correo @bridgesa.example y acceso de lectura a Notion"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_bienvenida_01""
+    },
+    {
+      ""id"": ""t03"",
+      ""titulo"": ""Leer la arquitectura en Notion"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_eng_01""
+    }
+  ],
+  ""mensaje_resumen"": ""Laura, este es tu plan para el primer día de onboarding. Te guiaremos a través de la reunión de bienvenida, la configuración de tus herramientas y la lectura de la arquitectura en Notion.  Recuerda que tu buddy te contactará en Slack.""
+}"
+2026-12-29T11:49:43,lista_emp_02_dia_2,gemma3:4b,0.2,f356abde,15066,647,200,847,correcta,"{
+  ""empleado_id"": ""emp_02"",
+  ""dia"": 2,
+  ""tareas"": [
+    {
+      ""id"": ""t01"",
+      ""titulo"": ""Formación en catálogo de programas (abiertos y corporates)"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_sales_01""
+    },
+    {
+      ""id"": ""t02"",
+      ""titulo"": ""Programa buddy y primeras dos semanas: Agendad al menos dos videollamadas de 30 minutos."",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_people_01""
+    }
+  ],
+  ""mensaje_resumen"": ""Pablo, hoy te enfocarás en la formación del catálogo de programas y en comenzar a trabajar con tu buddy para resolver dudas prácticas.""
+}"
+2026-12-29T11:50:00,lista_emp_04_dia_4,gemma3:4b,0.2,51c8eeb4,17098,605,259,864,correcta,"{
+  ""empleado_id"": ""emp_04"",
+  ""dia"": 4,
+  ""tareas"": [
+    {
+      ""id"": ""t01"",
+      ""titulo"": ""Participar en la reunión de bienvenida por videollamada."",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_bienvenida_01""
+    },
+    {
+      ""id"": ""t02"",
+      ""titulo"": ""Activar Slack, correo @bridgesa.example y acceso de lectura a Notion."",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_bienvenida_01""
+    },
+    {
+      ""id"": ""t03"",
+      ""titulo"": ""Estar atento al mensaje de su buddy de onboarding en Slack."",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_people_01""
+    }
+  ],
+  ""mensaje_resumen"": ""Miguel Ángel, hoy se enfoca en activar sus herramientas, asistir a la reunión de bienvenida y establecer contacto con su buddy para resolver dudas prácticas.""
+}"
+2026-12-30T09:08:55,lista_emp_01_dia_1,gemini-3.6-flash,0.2,019b0f96,29815,746,540,3720,correcta,"{
+  ""empleado_id"": ""emp_01"",
+  ""dia"": 1,
+  ""tareas"": [
+    {
+      ""id"": ""t01"",
+      ""titulo"": ""Encender tu portátil de trabajo y seguir el asistente de configuración paso a paso"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_it_01""
+    },
+    {
+      ""id"": ""t02"",
+      ""titulo"": ""Tener activos tu correo corporativo, Slack (nuestro chat de equipo) y tu acceso de lectura a Notion (nuestra biblioteca de documentos) antes de las 9:00"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_bienvenida_01""
+    },
+    {
+      ""id"": ""t03"",
+      ""titulo"": ""Asistir a la reunión de bienvenida a las 9:30 mediante videollamada (encontrarás el enlace en Google Calendar)"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_bienvenida_01""
+    },
+    {
+      ""id"": ""t04"",
+      ""titulo"": ""Configurar tu acceso a GitHub (donde guardamos el código fuente) activando la función 2FA (autenticación de dos factores, un método de seguridad para proteger tu cuenta)"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_eng_01""
+    },
+    {
+      ""id"": ""t05"",
+      ""titulo"": ""Realizar la lectura inicial sobre la arquitectura del sistema (cómo se componen nuestras aplicaciones) alojada en Notion"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_eng_01""
+    }
+  ],
+  ""mensaje_resumen"": ""¡Hola, Laura! Bienvenida a Bridge SA y a tu primer empleo. Para tu primer día hemos seleccionado 5 tareas esenciales que te acompañarán paso a paso en tu incorporación: desde configurar tu portátil y accesos clave como Slack (chat) y Notion (documentación), hasta unirte a tu primera reunión de bienvenida, activar la seguridad 2FA (doble factor de autenticación) en GitHub (repositorio de código) y empezar a conocer la arquitectura de nuestro software. Tómate el día con tranquilidad y ve completándolas a tu ritmo.""
+}"
+2026-12-30T09:13:59,lista_emp_02_dia_2,gemini-3.6-flash,0.2,f356abde,303231,638,134,2133,correcta,"{
+  ""empleado_id"": ""emp_02"",
+  ""dia"": 2,
+  ""tareas"": [
+    {
+      ""id"": ""t01"",
+      ""titulo"": ""Completa la formación en el catálogo de programas (abiertos y corporates)"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_sales_01""
+    }
+  ],
+  ""mensaje_resumen"": ""Hoy solo tienes asignada una tarea en tu segundo día de onboarding. Empieza por realizar la formación sobre el catálogo de programas abiertos y corporates.""
+}"
+2026-12-30T09:15:32,lista_emp_04_dia_4,gemini-3.6-flash,0.2,51c8eeb4,93178,596,156,2278,correcta,"{
+  ""empleado_id"": ""emp_04"",
+  ""dia"": 4,
+  ""tareas"": [
+    {
+      ""id"": ""t01"",
+      ""titulo"": ""Agendar al menos dos reuniones por videollamada de 30 minutos con tu buddy"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_people_01""
+    }
+  ],
+  ""mensaje_resumen"": ""Tienes muy pocas tareas programadas para hoy en tu día 4. Debes coordinar con tu compañero de apoyo (buddy) para organizar al menos dos reuniones de 30 minutos dentro de tus primeras dos semanas de trabajo.""
+}"
