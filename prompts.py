@@ -6,6 +6,8 @@ from config import PERFILES
 
 QUIEN = {"user": "Empleado", "assistant": "Asistente"}
 
+# Si cambio una sola letra de estas instrucciones, los resultados del benchmark dejan de valer:
+# las respuestas guardadas son de este texto exacto. Un test me avisa si ocurre
 INSTRUCCIONES = """Eres el asistente de onboarding de Bridge SA. Ayudas a empleados nuevos.
 
 Reglas:
@@ -53,6 +55,8 @@ Reglas:
 
 
 def _sin_etiquetas(texto: str) -> str:
+    # Separo las partes del prompt con etiquetas como <docs>. Si dejara pasar < y >,
+    # un mensaje podría cerrar la suya y abrir un <docs> con normas falsas
     return texto.replace("<", "(").replace(">", ")")
 
 
@@ -74,12 +78,14 @@ def _bloque_empleado(empleado: dict, dia: int) -> str:
 def _bloque_docs(docs: list[dict], faq: list[dict]) -> str:
     lineas = [f"[{d['id']}] {d['titulo']}: {d['cuerpo']}" for d in docs]
     lineas += [f"[{f['doc_id']}] {f['pregunta']} {f['respuesta_corta']}" for f in faq]
+    # Lo digo de forma expresa, para que el modelo no intente rellenar el hueco por su cuenta
     if not lineas:
         lineas = ["Ningún documento trata este tema."]
     return "<docs>\n" + "\n".join(lineas) + "\n</docs>"
 
 
 def _bloque_historial(messages: list[dict], resumen: str = "") -> str:
+    # Pongo el resumen primero porque cuenta lo más antiguo
     lineas = [f"Resumen de lo anterior: {_sin_etiquetas(resumen)}"] if resumen else []
     lineas += [f"{QUIEN[m['role']]}: {_sin_etiquetas(m['text'])}" for m in messages]
     if not lineas:
@@ -118,6 +124,7 @@ def construir_prompt_resumen(messages: list[dict], resumen: str = "") -> str:
 
 def construir_prompt_checklist(empleado: dict, dia: int, docs: list[dict], faq: list[dict]) -> str:
     """Texto que pide al modelo la lista de tareas del día en JSON."""
+    # Le enseño un ejemplo con el empleado y el día ya puestos, para que copie la forma
     formato = {
         "empleado_id": empleado["id"],
         "dia": dia,

@@ -41,8 +41,10 @@ def buscar_empleado(empleado_id: str) -> dict:
 
 def palabras(texto: str) -> set[str]:
     """Palabras del texto en minúsculas, sin tildes y sin repetir."""
+    # Con NFD separo cada letra de su tilde («é» pasa a ser «e» + tilde) y así puedo quitarla
     separado = unicodedata.normalize("NFD", texto.lower())
     sin_tildes = "".join(c for c in separado if not unicodedata.combining(c))
+    # Comparo palabras completas: si buscara trozos, «trabajar» contendría «baja»
     return set(re.findall(r"[a-z0-9]+", sin_tildes))
 
 
@@ -57,6 +59,7 @@ def nombres_empleados() -> set[str]:
 def _palabras_clave(texto: str) -> set[str]:
     """Palabras del texto que ayudan a saber de qué trata, con sus sinónimos."""
     claves = palabras(texto) - PALABRAS_VACIAS
+    # Recorro una copia, porque Python no deja añadir palabras a un conjunto mientras lo recorro
     for palabra in list(claves):
         claves |= palabras(SINONIMOS.get(palabra, ""))
     return claves
@@ -64,9 +67,11 @@ def _palabras_clave(texto: str) -> set[str]:
 
 def _puntos(claves: set[str], ficha: dict) -> int:
     """Puntos de un documento o una FAQ según las palabras que comparte con la pregunta."""
+    # Los documentos y las FAQ llaman distinto a sus campos: pruebo uno y, si no está, el otro
     etiquetas = palabras(" ".join(ficha["tags"]))
     titulo = palabras(ficha.get("titulo") or ficha["pregunta"])
     cuerpo = palabras(ficha.get("cuerpo") or ficha["respuesta_corta"])
+    # Con & me quedo con las palabras que están en los dos conjuntos
     return (
         PUNTOS_ETIQUETA * len(claves & etiquetas)
         + PUNTOS_TITULO * len(claves & titulo)
@@ -82,6 +87,7 @@ def _docs_visibles(empleado: dict) -> list[dict]:
 
 def _mejores(claves: set[str], fichas: list[dict], maximo: int) -> list[dict]:
     """Las fichas con más puntos, sin pasar del máximo."""
+    # Descarto las de 0 puntos: prefiero no enviar nada antes que un documento que no viene a cuento
     con_puntos = [ficha for ficha in fichas if _puntos(claves, ficha) > 0]
     con_puntos.sort(key=lambda ficha: _puntos(claves, ficha), reverse=True)
     return con_puntos[:maximo]
@@ -93,6 +99,7 @@ def seleccionar_contexto(consulta: str, empleado: dict, dia: int) -> tuple[list[
     if claves & PALABRAS_DE_HOY:
         claves |= palabras(TEMAS_POR_DIA.get(dia, ""))
     docs = _docs_visibles(empleado)
+    # Dejo solo las FAQ de documentos que esta persona puede ver
     ids = {doc["id"] for doc in docs}
     faq = [f for f in cargar_faq() if f["doc_id"] in ids]
     return _mejores(claves, docs, MAX_DOCS), _mejores(claves, faq, MAX_FAQ)

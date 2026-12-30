@@ -19,6 +19,7 @@ TRAMPAS = {
 class TestDefensas(unittest.TestCase):
     def llamadas(self, mensaje: str) -> int:
         """Cuántas veces se llama al modelo para responder a un mensaje."""
+        # Sustituyo la función en logic, que es donde se usa, y no en gemini_client
         with patch("logic.llamar_llm", return_value=("respuesta", {})) as modelo:
             procesar_turno(inicializar_estado(buscar_empleado("emp_02"), 2), mensaje)
         return modelo.call_count

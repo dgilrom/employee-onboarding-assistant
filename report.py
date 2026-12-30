@@ -11,7 +11,9 @@ def _media(filas: list[dict], campo: str) -> int:
 
 def crear_informe(casos: list[dict], filas: list[dict]) -> str:
     """Texto del informe: condiciones, medias por modelo y respuestas para puntuar."""
+    # Si una pregunta se repitió, me quedo con su última respuesta
     ultimas = {(f["caso_id"], f["modelo"]): f for f in filas}
+    # Si todos recibieron el mismo prompt, hay una sola huella por pregunta
     huellas = {(f["caso_id"], f["huella_prompt"]) for f in ultimas.values()}
     mismo_prompt = len(huellas) == len({f["caso_id"] for f in ultimas.values()})
     lineas = [
@@ -26,6 +28,7 @@ def crear_informe(casos: list[dict], filas: list[dict]) -> str:
         "|---|---|---|---|---|---|",
     ]
     for modelo in MODELS:
+        # Comparo con "1" entre comillas porque en un CSV todo se lee como texto
         llamadas = [f for f in ultimas.values() if f["modelo"] == modelo and f["llamadas"] == "1"]
         if llamadas:
             campos = ("latencia_ms", "tokens_entrada", "tokens_salida", "tokens_total")
