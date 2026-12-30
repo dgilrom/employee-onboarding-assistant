@@ -163,3 +163,66 @@ Para saber cuándo podemos certificarnos en Claude, por favor, contacta con tu m
   ],
   ""mensaje_resumen"": ""Miguel Ángel, hoy se enfoca en activar sus herramientas, asistir a la reunión de bienvenida y establecer contacto con su buddy para resolver dudas prácticas.""
 }"
+2026-12-30T09:08:55,lista_emp_01_dia_1,gemini-3.6-flash,0.2,019b0f96,29815,746,540,3720,correcta,"{
+  ""empleado_id"": ""emp_01"",
+  ""dia"": 1,
+  ""tareas"": [
+    {
+      ""id"": ""t01"",
+      ""titulo"": ""Encender tu portátil de trabajo y seguir el asistente de configuración paso a paso"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_it_01""
+    },
+    {
+      ""id"": ""t02"",
+      ""titulo"": ""Tener activos tu correo corporativo, Slack (nuestro chat de equipo) y tu acceso de lectura a Notion (nuestra biblioteca de documentos) antes de las 9:00"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_bienvenida_01""
+    },
+    {
+      ""id"": ""t03"",
+      ""titulo"": ""Asistir a la reunión de bienvenida a las 9:30 mediante videollamada (encontrarás el enlace en Google Calendar)"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_bienvenida_01""
+    },
+    {
+      ""id"": ""t04"",
+      ""titulo"": ""Configurar tu acceso a GitHub (donde guardamos el código fuente) activando la función 2FA (autenticación de dos factores, un método de seguridad para proteger tu cuenta)"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_eng_01""
+    },
+    {
+      ""id"": ""t05"",
+      ""titulo"": ""Realizar la lectura inicial sobre la arquitectura del sistema (cómo se componen nuestras aplicaciones) alojada en Notion"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_eng_01""
+    }
+  ],
+  ""mensaje_resumen"": ""¡Hola, Laura! Bienvenida a Bridge SA y a tu primer empleo. Para tu primer día hemos seleccionado 5 tareas esenciales que te acompañarán paso a paso en tu incorporación: desde configurar tu portátil y accesos clave como Slack (chat) y Notion (documentación), hasta unirte a tu primera reunión de bienvenida, activar la seguridad 2FA (doble factor de autenticación) en GitHub (repositorio de código) y empezar a conocer la arquitectura de nuestro software. Tómate el día con tranquilidad y ve completándolas a tu ritmo.""
+}"
+2026-12-30T09:13:59,lista_emp_02_dia_2,gemini-3.6-flash,0.2,f356abde,303231,638,134,2133,correcta,"{
+  ""empleado_id"": ""emp_02"",
+  ""dia"": 2,
+  ""tareas"": [
+    {
+      ""id"": ""t01"",
+      ""titulo"": ""Completa la formación en el catálogo de programas (abiertos y corporates)"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_sales_01""
+    }
+  ],
+  ""mensaje_resumen"": ""Hoy solo tienes asignada una tarea en tu segundo día de onboarding. Empieza por realizar la formación sobre el catálogo de programas abiertos y corporates.""
+}"
+2026-12-30T09:15:32,lista_emp_04_dia_4,gemini-3.6-flash,0.2,51c8eeb4,93178,596,156,2278,correcta,"{
+  ""empleado_id"": ""emp_04"",
+  ""dia"": 4,
+  ""tareas"": [
+    {
+      ""id"": ""t01"",
+      ""titulo"": ""Agendar al menos dos reuniones por videollamada de 30 minutos con tu buddy"",
+      ""completada"": false,
+      ""fuente_doc"": ""doc_people_01""
+    }
+  ],
+  ""mensaje_resumen"": ""Tienes muy pocas tareas programadas para hoy en tu día 4. Debes coordinar con tu compañero de apoyo (buddy) para organizar al menos dos reuniones de 30 minutos dentro de tus primeras dos semanas de trabajo.""
+}"
